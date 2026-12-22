@@ -8,7 +8,8 @@
 <meta property="og:title" content="ELEFE, atelier de regalos">
 <meta property="og:description" content="Regalos corporativos y uniformes en cuero y textiles, a medida y con tu marca.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/portada-bolso-de-viaje.jpg">
+<meta property="og:image" content="https://elefeatelier.github.io/portada-bolso-de-viaje.jpg">
+<meta property="og:url" content="https://elefeatelier.github.io/">
 <meta name="theme-color" content="#6b4a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -4 148 148'%3E%3Cellipse cx='50' cy='70' rx='52' ry='70' fill='%236b4a35'/%3E%3Cg fill='%23faf8f5'%3E%3Cpath transform='translate(14 93) scale(.072 -.072)' d='M45 10H50Q58 10 64 16Q84 40 84 63V598Q84 620 64 644Q58 650 50 650H45V660H189V650H184Q176 650 170 644Q151 620 151 598V37H370Q440 40 445 126H455V0H45Z'/%3E%3Cpath transform='translate(48 93) scale(.072 -.072)' d='M184 10H189V0H46V10H51Q59 10 65 16Q84 40 84 63V598Q84 620 66 644Q59 650 51 650H46V660H430V567H420Q415 620 356 625H151V372H317Q365 375 371 419H381V294H371Q365 338 317 338H151V63Q151 40 170 16Q176 10 184 10Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +33,10 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 .boton:hover{background:#543826}
 .boton.claro{background:transparent;color:var(--marron)} .boton.claro:hover{background:var(--marron);color:var(--papel)}
 .ancho{padding-inline:var(--lado)}
-/* Muestra de cuero: --c es la columna y --f la fila dentro de img/cueros.jpg. La imagen se pide recién cuando hace falta */
+/* Muestra de cuero: --c es la columna y --f la fila dentro de cueros.jpg. La imagen se pide recién cuando hace falta */
 .cuero{display:block;position:relative;overflow:hidden;background:var(--cuero)}
 .cuero::before{content:"";position:absolute;left:0;top:50%;width:100%;aspect-ratio:484/368;transform:translateY(-50%);background:calc(var(--c)*100%/7) calc(var(--f)*100%/4)/800% 500%}
-.con-cueros .cuero::before{background-image:url(img/cueros.jpg)}
+.con-cueros .cuero::before{background-image:url(cueros.jpg)}
 @media (prefers-reduced-motion:reduce){html.suave{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -102,13 +103,13 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
       <a class="boton claro" href="#cuero">Ver el catálogo</a>
     </div>
   </div>
-  <div class="foto"><img src="img/bolso-de-viaje-3.jpg" alt="Tres bolsos de viaje de cuero en marrón, verde y borravino" width="1123" height="1589" fetchpriority="high"></div>
+  <div class="foto"><img src="bolso-de-viaje-3.jpg" alt="Tres bolsos de viaje de cuero en marrón, verde y borravino" width="1123" height="1589" fetchpriority="high"></div>
 </section>
 
 <!-- QUIÉNES SOMOS -->
 <style>
 .somos{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);background:var(--papel)}
-.somos .panel{position:relative;min-height:260px;display:grid;place-items:center;background:var(--cuero) url(img/cuero-tostado.jpg) center/cover}
+.somos .panel{position:relative;min-height:260px;display:grid;place-items:center;background:var(--cuero) url(cuero-tostado.jpg) center/cover}
 .somos .panel svg{width:clamp(84px,10vw,132px);aspect-ratio:104/144;color:#000;filter:url(#grabado)}
 .somos .texto{padding:clamp(48px,7vw,104px) var(--lado) clamp(48px,7vw,104px) var(--margen)}
 .somos h2{margin-bottom:22px}
@@ -191,23 +192,23 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 .ficha .fotos{flex-direction:row;overflow:auto hidden;scroll-snap-type:x mandatory;height:min(96vw,54vh)}.ficha .fotos>*{width:90%;height:100%;scroll-snap-align:start}.ficha .fotos img{height:100%}.ficha .fotos>:only-child{width:100%}}
 </style>
 <section id="cuero">
-  <div class="capitulo"><img class="perdida" src="img/muestras-tierra.jpg" alt="" width="900" height="1268" loading="lazy"><h2>Cuero</h2><p>Escritorio, bolsillo y viaje</p></div>
+  <div class="capitulo"><img class="perdida" src="muestras-tierra.jpg" alt="" width="900" height="1268" loading="lazy"><h2>Cuero</h2><p>Escritorio, bolsillo y viaje</p></div>
   <div class="ancho">
     <p class="ayuda">Tocá una pieza para ver materiales, medidas y cueros, y para probar tu logo.</p>
     <div class="piezas">
       <!-- Bolso de viaje -->
       <article class="pieza ancha">
         <button type="button" data-abre="bolso-de-viaje">
-          <span class="marco"><img src="img/bolso-de-viaje-1.jpg" alt="Bolso de viaje de gamuza verde" width="1120" height="626" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="bolso-de-viaje-1.jpg" alt="Bolso de viaje de gamuza verde" width="1120" height="626" loading="lazy" decoding="async"></span>
           <span class="nombre">Bolso de viaje</span>
         </button>
         <dialog id="bolso-de-viaje" aria-labelledby="bolso-de-viaje-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/bolso-de-viaje-1.jpg" alt="Bolso de viaje de gamuza verde" width="1120" height="626" loading="lazy" decoding="async">
-              <img src="img/bolso-de-viaje-2.jpg" alt="Bolso de viaje marrón con un logo grabado al frente" width="763" height="581" loading="lazy" decoding="async">
-              <img src="img/bolso-de-viaje-3.jpg" alt="Tres bolsos de viaje en marrón, verde y borravino" width="1123" height="1589" loading="lazy" decoding="async">
-              <div class="prueba-foto" data-zonas='[[697,518,180,88,"rotate(2.5)",[135,60,135,62]]]'><img src="img/portada-bolso-de-viaje.jpg" alt="Bolso de viaje con la tira pasada por la manija de una valija" width="1403" height="993" loading="lazy" decoding="async"></div>
+              <img src="bolso-de-viaje-1.jpg" alt="Bolso de viaje de gamuza verde" width="1120" height="626" loading="lazy" decoding="async">
+              <img src="bolso-de-viaje-2.jpg" alt="Bolso de viaje marrón con un logo grabado al frente" width="763" height="581" loading="lazy" decoding="async">
+              <img src="bolso-de-viaje-3.jpg" alt="Tres bolsos de viaje en marrón, verde y borravino" width="1123" height="1589" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[697,518,180,88,"rotate(2.5)",[135,60,135,62]]]'><img src="portada-bolso-de-viaje.jpg" alt="Bolso de viaje con la tira pasada por la manija de una valija" width="1403" height="993" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -236,14 +237,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Porta laptop -->
       <article class="pieza">
         <button type="button" data-abre="porta-laptop">
-          <span class="marco"><img src="img/porta-laptop-1.jpg" alt="Porta laptop de cuero marrón, cerrado como un sobre" width="960" height="536" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="porta-laptop-1.jpg" alt="Porta laptop de cuero marrón, cerrado como un sobre" width="960" height="536" loading="lazy" decoding="async"></span>
           <span class="nombre">Porta laptop</span>
         </button>
         <dialog id="porta-laptop" aria-labelledby="porta-laptop-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <div class="prueba-foto" data-zonas='[[460,190,124,84,"rotate(-19.5)",[184,62,184,200]]]'><img src="img/porta-laptop-1.jpg" alt="Porta laptop de cuero marrón, cerrado como un sobre" width="960" height="536" loading="lazy" decoding="async"></div>
-              <img src="img/porta-laptop-2.jpg" alt="Manos guardando una notebook en el porta laptop" width="960" height="536" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[460,190,124,84,"rotate(-19.5)",[184,62,184,200]]]'><img src="porta-laptop-1.jpg" alt="Porta laptop de cuero marrón, cerrado como un sobre" width="960" height="536" loading="lazy" decoding="async"></div>
+              <img src="porta-laptop-2.jpg" alt="Manos guardando una notebook en el porta laptop" width="960" height="536" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -272,15 +273,15 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Neceser -->
       <article class="pieza">
         <button type="button" data-abre="neceser">
-          <span class="marco"><img src="img/neceser-2.jpg" alt="Tres neceseres en negro, suela y marrón" width="444" height="993" style="object-position:50% 47%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="neceser-2.jpg" alt="Tres neceseres en negro, suela y marrón" width="444" height="993" style="object-position:50% 47%" loading="lazy" decoding="async"></span>
           <span class="nombre">Neceser</span>
         </button>
         <dialog id="neceser" aria-labelledby="neceser-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/neceser-2.jpg" alt="Tres neceseres en negro, suela y marrón" width="444" height="993" loading="lazy" decoding="async">
-              <div class="prueba-foto" data-zonas='[[765,440,210,140,"rotate(-6)",[200,108,185,125]]]'><img src="img/neceser-1.jpg" alt="Neceser de cuero color suela" width="1280" height="714" loading="lazy" decoding="async"></div>
-              <img src="img/neceser-3.jpg" alt="Neceser marrón sobre un escritorio" width="444" height="993" loading="lazy" decoding="async">
+              <img src="neceser-2.jpg" alt="Tres neceseres en negro, suela y marrón" width="444" height="993" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[765,440,210,140,"rotate(-6)",[200,108,185,125]]]'><img src="neceser-1.jpg" alt="Neceser de cuero color suela" width="1280" height="714" loading="lazy" decoding="async"></div>
+              <img src="neceser-3.jpg" alt="Neceser marrón sobre un escritorio" width="444" height="993" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -309,14 +310,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Estuche de vino y copas -->
       <article class="pieza">
         <button type="button" data-abre="estuche-de-vino-y-copas">
-          <span class="marco"><img src="img/estuche-vino-copas-1.jpg" alt="Estuche de cuero cerrado, con doble correa y hebillas" width="712" height="626" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="estuche-vino-copas-1.jpg" alt="Estuche de cuero cerrado, con doble correa y hebillas" width="712" height="626" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
           <span class="nombre">Estuche de vino y copas</span>
         </button>
         <dialog id="estuche-de-vino-y-copas" aria-labelledby="estuche-de-vino-y-copas-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/estuche-vino-copas-1.jpg" alt="Estuche de cuero cerrado, con doble correa y hebillas" width="712" height="626" loading="lazy" decoding="async">
-              <div class="prueba-foto" data-zonas='[[350,60,160,54,"",[125,42,120,75]]]'><img src="img/estuche-vino-copas-2.jpg" alt="Estuche abierto con una botella de vino y dos copas" width="710" height="630" loading="lazy" decoding="async"></div>
+              <img src="estuche-vino-copas-1.jpg" alt="Estuche de cuero cerrado, con doble correa y hebillas" width="712" height="626" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[350,60,160,54,"",[125,42,120,75]]]'><img src="estuche-vino-copas-2.jpg" alt="Estuche abierto con una botella de vino y dos copas" width="710" height="630" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -341,13 +342,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Estuche de vino -->
       <article class="pieza">
         <button type="button" data-abre="estuche-de-vino">
-          <span class="marco"><img src="img/estuche-vino.jpg" alt="Dos fundas de cuero para botella, borravino y verde" width="720" height="1280" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="estuche-vino.jpg" alt="Dos fundas de cuero para botella, borravino y verde" width="720" height="1280" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
           <span class="nombre">Estuche de vino</span>
         </button>
         <dialog id="estuche-de-vino" aria-labelledby="estuche-de-vino-t">
           <div class="ficha">
             <div class="fotos">
-              <div class="prueba-foto" data-zonas='[[440,810,180,170,"",[140,170,140,190]],[212,770,105,120,"",[72,160,62,140]]]'><img src="img/estuche-vino.jpg" alt="Dos fundas de cuero para botella, borravino y verde" width="720" height="1280" loading="lazy" decoding="async"></div>
+              <div class="prueba-foto" data-zonas='[[440,810,180,170,"",[140,170,140,190]],[212,770,105,120,"",[72,160,62,140]]]'><img src="estuche-vino.jpg" alt="Dos fundas de cuero para botella, borravino y verde" width="720" height="1280" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -374,13 +375,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Matera canasta -->
       <article class="pieza ancha">
         <button type="button" data-abre="matera-canasta">
-          <span class="marco"><img src="img/matera-canasta.jpg" alt="Matera canasta de cuero negro con remaches de bronce" width="1300" height="726" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="matera-canasta.jpg" alt="Matera canasta de cuero negro con remaches de bronce" width="1300" height="726" loading="lazy" decoding="async"></span>
           <span class="nombre">Matera canasta</span>
         </button>
         <dialog id="matera-canasta" aria-labelledby="matera-canasta-t">
           <div class="ficha">
             <div class="fotos">
-              <div class="prueba-foto" data-zonas='[[692,467,96,68,"rotate(-2)",[210,95,125,100]]]'><img src="img/matera-canasta.jpg" alt="Matera canasta de cuero negro con remaches de bronce" width="1300" height="726" loading="lazy" decoding="async"></div>
+              <div class="prueba-foto" data-zonas='[[692,467,96,68,"rotate(-2)",[210,95,125,100]]]'><img src="matera-canasta.jpg" alt="Matera canasta de cuero negro con remaches de bronce" width="1300" height="726" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -405,13 +406,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Matera S -->
       <article class="pieza">
         <button type="button" data-abre="matera-s">
-          <span class="marco"><img src="img/matera-s.jpg" alt="Matera S de cuero con termo y mate" width="896" height="1200" style="object-position:50% 40%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="matera-s.jpg" alt="Matera S de cuero con termo y mate" width="896" height="1200" style="object-position:50% 40%" loading="lazy" decoding="async"></span>
           <span class="nombre">Matera S</span>
         </button>
         <dialog id="matera-s" aria-labelledby="matera-s-t">
           <div class="ficha">
             <div class="fotos">
-              <div class="prueba-foto" data-zonas='[[612,800,138,110,"rotate(2)",[365,110,125,125]]]'><img src="img/matera-s.jpg" alt="Matera S de cuero con termo y mate" width="896" height="1200" loading="lazy" decoding="async"></div>
+              <div class="prueba-foto" data-zonas='[[612,800,138,110,"rotate(2)",[365,110,125,125]]]'><img src="matera-s.jpg" alt="Matera S de cuero con termo y mate" width="896" height="1200" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -437,14 +438,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Matera U -->
       <article class="pieza">
         <button type="button" data-abre="matera-u">
-          <span class="marco"><img src="img/matera-u-1.jpg" alt="Matera U color suela colgada de un gancho" width="566" height="1024" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="matera-u-1.jpg" alt="Matera U color suela colgada de un gancho" width="566" height="1024" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
           <span class="nombre">Matera U</span>
         </button>
         <dialog id="matera-u" aria-labelledby="matera-u-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <div class="prueba-foto" data-zonas='[[318,626,125,100,"rotate(2)",[108,80,95,72]]]'><img src="img/matera-u-1.jpg" alt="Matera U color suela colgada de un gancho" width="566" height="1024" loading="lazy" decoding="async"></div>
-              <img src="img/matera-u-2.jpg" alt="Matera U de cuero verde con hebilla" width="566" height="1024" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[318,626,125,100,"rotate(2)",[108,80,95,72]]]'><img src="matera-u-1.jpg" alt="Matera U color suela colgada de un gancho" width="566" height="1024" loading="lazy" decoding="async"></div>
+              <img src="matera-u-2.jpg" alt="Matera U de cuero verde con hebilla" width="566" height="1024" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -470,13 +471,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Yerbera -->
       <article class="pieza">
         <button type="button" data-abre="yerbera">
-          <span class="marco"><img src="img/yerbera.jpg" alt="Tres yerberas de cuero en suela, beige y negro" width="840" height="1120" style="object-position:50% 60%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="yerbera.jpg" alt="Tres yerberas de cuero en suela, beige y negro" width="840" height="1120" style="object-position:50% 60%" loading="lazy" decoding="async"></span>
           <span class="nombre">Yerbera</span>
         </button>
         <dialog id="yerbera" aria-labelledby="yerbera-t">
           <div class="ficha">
             <div class="fotos">
-              <div class="prueba-foto" data-zonas='[[202,690,106,120,"skewY(3)",[85,200,92,190]],[408,690,106,120,"skewY(3)",[82,200,90,190]],[616,690,106,120,"skewY(3)",[85,200,90,190]]]'><img src="img/yerbera.jpg" alt="Tres yerberas de cuero en suela, beige y negro" width="840" height="1120" loading="lazy" decoding="async"></div>
+              <div class="prueba-foto" data-zonas='[[202,690,106,120,"skewY(3)",[85,200,92,190]],[408,690,106,120,"skewY(3)",[82,200,90,190]],[616,690,106,120,"skewY(3)",[85,200,90,190]]]'><img src="yerbera.jpg" alt="Tres yerberas de cuero en suela, beige y negro" width="840" height="1120" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -502,14 +503,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Portamate auto -->
       <article class="pieza">
         <button type="button" data-abre="portamate-auto">
-          <span class="marco"><img src="img/portamate-auto-1.jpg" alt="Portamate de cuero color suela" width="1024" height="572" style="object-position:38% 50%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="portamate-auto-1.jpg" alt="Portamate de cuero color suela" width="1024" height="572" style="object-position:38% 50%" loading="lazy" decoding="async"></span>
           <span class="nombre">Portamate auto</span>
         </button>
         <dialog id="portamate-auto" aria-labelledby="portamate-auto-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <div class="prueba-foto" data-zonas='[[512,385,150,120,"rotate(-1)",[112,95,120,95]]]'><img src="img/portamate-auto-1.jpg" alt="Portamate de cuero color suela" width="1024" height="572" loading="lazy" decoding="async"></div>
-              <img src="img/portamate-auto-2.jpg" alt="Portamate colgado con un mate adentro" width="1024" height="572" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[512,385,150,120,"rotate(-1)",[112,95,120,95]]]'><img src="portamate-auto-1.jpg" alt="Portamate de cuero color suela" width="1024" height="572" loading="lazy" decoding="async"></div>
+              <img src="portamate-auto-2.jpg" alt="Portamate colgado con un mate adentro" width="1024" height="572" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -533,13 +534,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Porta pasaporte -->
       <article class="pieza ancha">
         <button type="button" data-abre="porta-pasaporte">
-          <span class="marco"><img src="img/porta-pasaporte.jpg" alt="Porta pasaporte de cuero, abierto y cerrado" width="1300" height="725" style="object-position:60% 50%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="porta-pasaporte.jpg" alt="Porta pasaporte de cuero, abierto y cerrado" width="1300" height="725" style="object-position:60% 50%" loading="lazy" decoding="async"></span>
           <span class="nombre">Porta pasaporte</span>
         </button>
         <dialog id="porta-pasaporte" aria-labelledby="porta-pasaporte-t">
           <div class="ficha">
             <div class="fotos">
-              <img src="img/porta-pasaporte.jpg" alt="Porta pasaporte de cuero, abierto y cerrado" width="1300" height="725" loading="lazy" decoding="async">
+              <img src="porta-pasaporte.jpg" alt="Porta pasaporte de cuero, abierto y cerrado" width="1300" height="725" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -565,15 +566,15 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Porta anotador -->
       <article class="pieza">
         <button type="button" data-abre="porta-anotador">
-          <span class="marco"><img src="img/porta-anotador-1.jpg" alt="Porta anotador de cuero sobre un tronco" width="726" height="1300" style="object-position:50% 52%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="porta-anotador-1.jpg" alt="Porta anotador de cuero sobre un tronco" width="726" height="1300" style="object-position:50% 52%" loading="lazy" decoding="async"></span>
           <span class="nombre">Porta anotador</span>
         </button>
         <dialog id="porta-anotador" aria-labelledby="porta-anotador-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/porta-anotador-1.jpg" alt="Porta anotador de cuero sobre un tronco" width="726" height="1300" loading="lazy" decoding="async">
-              <img src="img/porta-anotador-2.jpg" alt="Interior del porta anotador borravino, con lapicera" width="726" height="1300" loading="lazy" decoding="async">
-              <div class="prueba-foto" data-zonas='[[812,372,150,72,"rotate(2)",[118,62,115,62]]]'><img src="img/porta-anotador-3.jpg" alt="Interior del porta anotador con bolsillo para hojas" width="1300" height="726" loading="lazy" decoding="async"></div>
+              <img src="porta-anotador-1.jpg" alt="Porta anotador de cuero sobre un tronco" width="726" height="1300" loading="lazy" decoding="async">
+              <img src="porta-anotador-2.jpg" alt="Interior del porta anotador borravino, con lapicera" width="726" height="1300" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[812,372,150,72,"rotate(2)",[118,62,115,62]]]'><img src="porta-anotador-3.jpg" alt="Interior del porta anotador con bolsillo para hojas" width="1300" height="726" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -599,14 +600,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Llaveros -->
       <article class="pieza">
         <button type="button" data-abre="llaveros">
-          <span class="marco"><img src="img/llaveros-1.jpg" alt="Mano con cuatro llaveros de cuero negro grabados" width="896" height="1200" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="llaveros-1.jpg" alt="Mano con cuatro llaveros de cuero negro grabados" width="896" height="1200" loading="lazy" decoding="async"></span>
           <span class="nombre">Llaveros</span>
         </button>
         <dialog id="llaveros" aria-labelledby="llaveros-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/llaveros-1.jpg" alt="Mano con cuatro llaveros de cuero negro grabados" width="896" height="1200" loading="lazy" decoding="async">
-              <img src="img/llaveros-2.jpg" alt="Llavero de cuero marrón grabado, en detalle" width="464" height="1037" loading="lazy" decoding="async">
+              <img src="llaveros-1.jpg" alt="Mano con cuatro llaveros de cuero negro grabados" width="896" height="1200" loading="lazy" decoding="async">
+              <img src="llaveros-2.jpg" alt="Llavero de cuero marrón grabado, en detalle" width="464" height="1037" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -632,13 +633,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Juego de cartas y dados -->
       <article class="pieza tercio">
         <button type="button" data-abre="juego-de-cartas-y-dados">
-          <span class="marco"><img src="img/juego-cartas-dados.jpg" alt="Estuche de cuero con cartas y dados, abierto" width="714" height="1280" style="object-position:50% 58%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="juego-cartas-dados.jpg" alt="Estuche de cuero con cartas y dados, abierto" width="714" height="1280" style="object-position:50% 58%" loading="lazy" decoding="async"></span>
           <span class="nombre">Juego de cartas y dados</span>
         </button>
         <dialog id="juego-de-cartas-y-dados" aria-labelledby="juego-de-cartas-y-dados-t">
           <div class="ficha">
             <div class="fotos">
-              <div class="prueba-foto" data-zonas='[[290,776,190,78,"rotate(-23)",[165,55,165,62]]]'><img src="img/juego-cartas-dados.jpg" alt="Estuche de cuero con cartas y dados, abierto" width="714" height="1280" loading="lazy" decoding="async"></div>
+              <div class="prueba-foto" data-zonas='[[290,776,190,78,"rotate(-23)",[165,55,165,62]]]'><img src="juego-cartas-dados.jpg" alt="Estuche de cuero con cartas y dados, abierto" width="714" height="1280" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -668,14 +669,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Backgammon -->
       <article class="pieza tercio">
         <button type="button" data-abre="backgammon">
-          <span class="marco"><img src="img/backgammon-1.jpg" alt="Tablero de backgammon de cuero desplegado y otro enrollado" width="566" height="1024" style="object-position:50% 78%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="backgammon-1.jpg" alt="Tablero de backgammon de cuero desplegado y otro enrollado" width="566" height="1024" style="object-position:50% 78%" loading="lazy" decoding="async"></span>
           <span class="nombre">Backgammon</span>
         </button>
         <dialog id="backgammon" aria-labelledby="backgammon-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <div class="prueba-foto" data-zonas='[[440,486,66,32,"rotate(15)",[38,22,44,24]]]'><img src="img/backgammon-1.jpg" alt="Tablero de backgammon de cuero desplegado y otro enrollado" width="566" height="1024" loading="lazy" decoding="async"></div>
-              <img src="img/backgammon-2.jpg" alt="Detalle de las fichas, los dados y el tablero" width="1018" height="570" loading="lazy" decoding="async">
+              <div class="prueba-foto" data-zonas='[[440,486,66,32,"rotate(15)",[38,22,44,24]]]'><img src="backgammon-1.jpg" alt="Tablero de backgammon de cuero desplegado y otro enrollado" width="566" height="1024" loading="lazy" decoding="async"></div>
+              <img src="backgammon-2.jpg" alt="Detalle de las fichas, los dados y el tablero" width="1018" height="570" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -705,13 +706,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Riñonera -->
       <article class="pieza tercio">
         <button type="button" data-abre="rinonera">
-          <span class="marco"><img src="img/rinonera.jpg" alt="Riñonera de gamuza marrón, usada cruzada" width="739" height="1654" style="object-position:50% 57%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="rinonera.jpg" alt="Riñonera de gamuza marrón, usada cruzada" width="739" height="1654" style="object-position:50% 57%" loading="lazy" decoding="async"></span>
           <span class="nombre">Riñonera</span>
         </button>
         <dialog id="rinonera" aria-labelledby="rinonera-t">
           <div class="ficha">
             <div class="fotos">
-              <div class="prueba-foto" data-zonas='[[535,900,190,116,"rotate(-14)",[112,92,150,82]]]'><img src="img/rinonera.jpg" alt="Riñonera de gamuza marrón, usada cruzada" width="739" height="1654" loading="lazy" decoding="async"></div>
+              <div class="prueba-foto" data-zonas='[[535,900,190,116,"rotate(-14)",[112,92,150,82]]]'><img src="rinonera.jpg" alt="Riñonera de gamuza marrón, usada cruzada" width="739" height="1654" loading="lazy" decoding="async"></div>
             </div>
             <div class="texto">
               <p class="rotulo">Línea cuero</p>
@@ -739,21 +740,21 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 </section>
 
 <section id="textil">
-  <div class="capitulo"><img class="perdida tela lona" src="img/muestras-lonas.webp" alt="" width="1013" height="1043" loading="lazy"><h2>Textil</h2><p>Lona, lino y algodón</p></div>
+  <div class="capitulo"><img class="perdida tela lona" src="muestras-lonas.webp" alt="" width="1013" height="1043" loading="lazy"><h2>Textil</h2><p>Lona, lino y algodón</p></div>
   <div class="ancho">
     <p class="ayuda">Tu logo puede ir en serigrafía, DTF o bordado. Lo definimos juntos según la pieza.</p>
     <div class="piezas">
       <!-- Bolso de lona y cuero -->
       <article class="pieza">
         <button type="button" data-abre="bolso-de-lona-y-cuero">
-          <span class="marco"><img src="img/bolso-lona-1.jpg" alt="Bolso de lona verde con manijas de cuero" width="919" height="1300" style="object-position:50% 62%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="bolso-lona-1.jpg" alt="Bolso de lona verde con manijas de cuero" width="919" height="1300" style="object-position:50% 62%" loading="lazy" decoding="async"></span>
           <span class="nombre">Bolso de lona y cuero</span>
         </button>
         <dialog id="bolso-de-lona-y-cuero" aria-labelledby="bolso-de-lona-y-cuero-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/bolso-lona-1.jpg" alt="Bolso de lona verde con manijas de cuero" width="919" height="1300" loading="lazy" decoding="async">
-              <img src="img/bolso-lona-2.jpg" alt="Bolso de lona marrón con detalles de cuero verde" width="615" height="1101" loading="lazy" decoding="async">
+              <img src="bolso-lona-1.jpg" alt="Bolso de lona verde con manijas de cuero" width="919" height="1300" loading="lazy" decoding="async">
+              <img src="bolso-lona-2.jpg" alt="Bolso de lona marrón con detalles de cuero verde" width="615" height="1101" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -774,14 +775,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Matera de lona y cuero -->
       <article class="pieza">
         <button type="button" data-abre="matera-de-lona-y-cuero">
-          <span class="marco"><img src="img/matera-lona-1.jpg" alt="Matera de lona verde con el logo de Madelan bordado" width="1300" height="726" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="matera-lona-1.jpg" alt="Matera de lona verde con el logo de Madelan bordado" width="1300" height="726" loading="lazy" decoding="async"></span>
           <span class="nombre">Matera de lona y cuero</span>
         </button>
         <dialog id="matera-de-lona-y-cuero" aria-labelledby="matera-de-lona-y-cuero-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/matera-lona-1.jpg" alt="Matera de lona verde con el logo de Madelan bordado" width="1300" height="726" loading="lazy" decoding="async">
-              <img src="img/matera-lona-2.jpg" alt="Reverso de la matera de lona con parche de cuero" width="800" height="447" loading="lazy" decoding="async">
+              <img src="matera-lona-1.jpg" alt="Matera de lona verde con el logo de Madelan bordado" width="1300" height="726" loading="lazy" decoding="async">
+              <img src="matera-lona-2.jpg" alt="Reverso de la matera de lona con parche de cuero" width="800" height="447" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -801,14 +802,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Tote bag con cuero -->
       <article class="pieza">
         <button type="button" data-abre="tote-bag-con-cuero">
-          <span class="marco"><img src="img/tote-cuero-1.jpg" alt="Tote bag de lienzo con manijas de cuero y un logo bordado" width="492" height="825" style="object-position:50% 62%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="tote-cuero-1.jpg" alt="Tote bag de lienzo con manijas de cuero y un logo bordado" width="492" height="825" style="object-position:50% 62%" loading="lazy" decoding="async"></span>
           <span class="nombre">Tote bag con cuero</span>
         </button>
         <dialog id="tote-bag-con-cuero" aria-labelledby="tote-bag-con-cuero-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/tote-cuero-1.jpg" alt="Tote bag de lienzo con manijas de cuero y un logo bordado" width="492" height="825" loading="lazy" decoding="async">
-              <img src="img/tote-cuero-2.jpg" alt="Tote bag de lienzo crudo con manijas de cuero" width="739" height="827" loading="lazy" decoding="async">
+              <img src="tote-cuero-1.jpg" alt="Tote bag de lienzo con manijas de cuero y un logo bordado" width="492" height="825" loading="lazy" decoding="async">
+              <img src="tote-cuero-2.jpg" alt="Tote bag de lienzo crudo con manijas de cuero" width="739" height="827" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -829,14 +830,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Tote bag -->
       <article class="pieza">
         <button type="button" data-abre="tote-bag">
-          <span class="marco"><img src="img/tote-1.jpg" alt="Persona caminando con una tote bag de lienzo" width="492" height="825" style="object-position:50% 55%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="tote-1.jpg" alt="Persona caminando con una tote bag de lienzo" width="492" height="825" style="object-position:50% 55%" loading="lazy" decoding="async"></span>
           <span class="nombre">Tote bag</span>
         </button>
         <dialog id="tote-bag" aria-labelledby="tote-bag-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/tote-1.jpg" alt="Persona caminando con una tote bag de lienzo" width="492" height="825" loading="lazy" decoding="async">
-              <img src="img/tote-2.jpg" alt="Detalle de un bordado sobre lienzo" width="368" height="552" loading="lazy" decoding="async">
+              <img src="tote-1.jpg" alt="Persona caminando con una tote bag de lienzo" width="492" height="825" loading="lazy" decoding="async">
+              <img src="tote-2.jpg" alt="Detalle de un bordado sobre lienzo" width="368" height="552" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -857,21 +858,21 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 </section>
 
 <section id="uniformes">
-  <div class="capitulo largo"><img class="perdida tela" src="img/muestras-telas.webp" alt="" width="893" height="1064" loading="lazy"><h2>Uniformes</h2><p>Camisas, remeras y gorras</p></div>
+  <div class="capitulo largo"><img class="perdida tela" src="muestras-telas.webp" alt="" width="893" height="1064" loading="lazy"><h2>Uniformes</h2><p>Camisas, remeras y gorras</p></div>
   <div class="ancho">
     <p class="ayuda">Tu logo puede ir en serigrafía, DTF o bordado. Lo definimos juntos según la pieza.</p>
     <div class="piezas dos-anchas">
       <!-- Camisas -->
       <article class="pieza ancha">
         <button type="button" data-abre="camisas">
-          <span class="marco"><img src="img/camisas-1.jpg" alt="Camisa celeste colgada contra una pared de piedra" width="1024" height="572" style="object-position:50% 40%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="camisas-1.jpg" alt="Camisa celeste colgada contra una pared de piedra" width="1024" height="572" style="object-position:50% 40%" loading="lazy" decoding="async"></span>
           <span class="nombre">Camisas</span>
         </button>
         <dialog id="camisas" aria-labelledby="camisas-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/camisas-1.jpg" alt="Camisa celeste colgada contra una pared de piedra" width="1024" height="572" loading="lazy" decoding="async">
-              <img src="img/camisas-2.jpg" alt="Camisas de lino celeste y natural, dobladas" width="1024" height="572" loading="lazy" decoding="async">
+              <img src="camisas-1.jpg" alt="Camisa celeste colgada contra una pared de piedra" width="1024" height="572" loading="lazy" decoding="async">
+              <img src="camisas-2.jpg" alt="Camisas de lino celeste y natural, dobladas" width="1024" height="572" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -893,13 +894,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Remeras -->
       <article class="pieza ancha">
         <button type="button" data-abre="remeras">
-          <span class="marco"><img src="img/remeras.jpg" alt="Nueve remeras de algodón dobladas, en distintos colores" width="1280" height="714" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="remeras.jpg" alt="Nueve remeras de algodón dobladas, en distintos colores" width="1280" height="714" loading="lazy" decoding="async"></span>
           <span class="nombre">Remeras</span>
         </button>
         <dialog id="remeras" aria-labelledby="remeras-t">
           <div class="ficha">
             <div class="fotos">
-              <img src="img/remeras.jpg" alt="Nueve remeras de algodón dobladas, en distintos colores" width="1280" height="714" class="entera" loading="lazy" decoding="async">
+              <img src="remeras.jpg" alt="Nueve remeras de algodón dobladas, en distintos colores" width="1280" height="714" class="entera" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -921,15 +922,15 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Gorra vintage -->
       <article class="pieza">
         <button type="button" data-abre="gorra-vintage">
-          <span class="marco"><img src="img/gorra-vintage-3.jpg" alt="Gorra vintage azul con bordados al frente y al costado" width="1300" height="727" style="object-position:58% 50%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="gorra-vintage-3.jpg" alt="Gorra vintage azul con bordados al frente y al costado" width="1300" height="727" style="object-position:58% 50%" loading="lazy" decoding="async"></span>
           <span class="nombre">Gorra vintage</span>
         </button>
         <dialog id="gorra-vintage" aria-labelledby="gorra-vintage-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/gorra-vintage-3.jpg" alt="Gorra vintage azul con bordados al frente y al costado" width="1300" height="727" loading="lazy" decoding="async">
-              <img src="img/gorra-vintage-1.jpg" alt="Cuatro gorras vintage en gris, celeste, rosa y azul" width="1024" height="572" loading="lazy" decoding="async">
-              <img src="img/gorra-vintage-2.jpg" alt="Pila de gorras vintage en cuatro colores" width="1024" height="572" loading="lazy" decoding="async">
+              <img src="gorra-vintage-3.jpg" alt="Gorra vintage azul con bordados al frente y al costado" width="1300" height="727" loading="lazy" decoding="async">
+              <img src="gorra-vintage-1.jpg" alt="Cuatro gorras vintage en gris, celeste, rosa y azul" width="1024" height="572" loading="lazy" decoding="async">
+              <img src="gorra-vintage-2.jpg" alt="Pila de gorras vintage en cuatro colores" width="1024" height="572" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -951,14 +952,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Gorra basic -->
       <article class="pieza">
         <button type="button" data-abre="gorra-basic">
-          <span class="marco"><img src="img/gorra-basic-1.jpg" alt="Gorras básicas en negro, verde, azul y natural" width="836" height="1120" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="gorra-basic-1.jpg" alt="Gorras básicas en negro, verde, azul y natural" width="836" height="1120" loading="lazy" decoding="async"></span>
           <span class="nombre">Gorra basic</span>
         </button>
         <dialog id="gorra-basic" aria-labelledby="gorra-basic-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
-              <img src="img/gorra-basic-1.jpg" alt="Gorras básicas en negro, verde, azul y natural" width="836" height="1120" loading="lazy" decoding="async">
-              <img src="img/gorra-basic-2.jpg" alt="Pila de gorras básicas en blanco, verde, marrón y beige" width="1024" height="572" loading="lazy" decoding="async">
+              <img src="gorra-basic-1.jpg" alt="Gorras básicas en negro, verde, azul y natural" width="836" height="1120" loading="lazy" decoding="async">
+              <img src="gorra-basic-2.jpg" alt="Pila de gorras básicas en blanco, verde, marrón y beige" width="1024" height="572" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -980,13 +981,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Gorra sport -->
       <article class="pieza">
         <button type="button" data-abre="gorra-sport">
-          <span class="marco"><img src="img/gorra-sport.jpg" alt="Tres gorras sport con red, en azul, beige y gris" width="1300" height="726" style="object-position:52% 50%" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="gorra-sport.jpg" alt="Tres gorras sport con red, en azul, beige y gris" width="1300" height="726" style="object-position:52% 50%" loading="lazy" decoding="async"></span>
           <span class="nombre">Gorra sport</span>
         </button>
         <dialog id="gorra-sport" aria-labelledby="gorra-sport-t">
           <div class="ficha">
             <div class="fotos">
-              <img src="img/gorra-sport.jpg" alt="Tres gorras sport con red, en azul, beige y gris" width="1300" height="726" loading="lazy" decoding="async">
+              <img src="gorra-sport.jpg" alt="Tres gorras sport con red, en azul, beige y gris" width="1300" height="726" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -1008,13 +1009,13 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <!-- Gorra combinada -->
       <article class="pieza">
         <button type="button" data-abre="gorra-combinada">
-          <span class="marco"><img src="img/gorra-combinada.jpg" alt="Gorras combinadas con visera color suela" width="836" height="1120" loading="lazy" decoding="async"></span>
+          <span class="marco"><img src="gorra-combinada.jpg" alt="Gorras combinadas con visera color suela" width="836" height="1120" loading="lazy" decoding="async"></span>
           <span class="nombre">Gorra combinada</span>
         </button>
         <dialog id="gorra-combinada" aria-labelledby="gorra-combinada-t">
           <div class="ficha">
             <div class="fotos">
-              <img src="img/gorra-combinada.jpg" alt="Gorras combinadas con visera color suela" width="836" height="1120" loading="lazy" decoding="async">
+              <img src="gorra-combinada.jpg" alt="Gorras combinadas con visera color suela" width="836" height="1120" loading="lazy" decoding="async">
             </div>
             <div class="texto">
               <p class="rotulo">Línea textil</p>
@@ -1059,7 +1060,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       <div><dt>Personalización</dt><dd>Bordado y serigrafía</dd></div>
     </dl>
   </div>
-  <div class="fotos"><img src="img/caso-mg-1.jpg" alt="Espalda de las remeras MG Burgers con la ilustración Burger Palusa" width="429" height="960" style="object-position:50% 35%" loading="lazy" decoding="async"><img src="img/caso-mg-4.jpg" alt="Logo MG Burgers bordado al frente de dos remeras" width="429" height="960" style="object-position:50% 48%" loading="lazy" decoding="async"><img src="img/caso-mg-2.jpg" alt="Remeras MG Burgers oversize en tostado y blanco" width="640" height="453" loading="lazy" decoding="async"></div>
+  <div class="fotos"><img src="caso-mg-1.jpg" alt="Espalda de las remeras MG Burgers con la ilustración Burger Palusa" width="429" height="960" style="object-position:50% 35%" loading="lazy" decoding="async"><img src="caso-mg-4.jpg" alt="Logo MG Burgers bordado al frente de dos remeras" width="429" height="960" style="object-position:50% 48%" loading="lazy" decoding="async"><img src="caso-mg-2.jpg" alt="Remeras MG Burgers oversize en tostado y blanco" width="640" height="453" loading="lazy" decoding="async"></div>
 </section>
 
 <!-- TU MARCA: CUÑO + CARTA DE CUEROS -->
@@ -1095,11 +1096,11 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
       <h3>Para todas tus piezas</h3>
       <p>Llaveros, bolsos, anotadores y más.<br>La medida es única: si necesitás varias medidas, se confecciona cada cuño por separado.</p>
     </div>
-    <div class="fotos"><img src="img/cuno-sobre-cuero.jpg" alt="Cuño de metal junto a su grabado sobre cuero bordó" width="563" height="363" loading="lazy" decoding="async"><img src="img/cuno-sol.jpg" alt="Cuño con forma de sol y su marca en cuero suela" width="442" height="419" loading="lazy" decoding="async"><img src="img/cuno-monograma.jpg" alt="Monograma grabado en cuero marrón" width="441" height="418" loading="lazy" decoding="async"></div>
+    <div class="fotos"><img src="cuno-sobre-cuero.jpg" alt="Cuño de metal junto a su grabado sobre cuero bordó" width="563" height="363" loading="lazy" decoding="async"><img src="cuno-sol.jpg" alt="Cuño con forma de sol y su marca en cuero suela" width="442" height="419" loading="lazy" decoding="async"><img src="cuno-monograma.jpg" alt="Monograma grabado en cuero marrón" width="441" height="418" loading="lazy" decoding="async"></div>
   </div>
 </section>
 <section class="carta" id="cueros">
-  <img class="perdida" src="img/muestras-color.jpg" alt="" width="900" height="726" loading="lazy">
+  <img class="perdida" src="muestras-color.jpg" alt="" width="900" height="726" loading="lazy">
   <div class="ancho intro">
     <h2>Elegí el cuero de tu regalo</h2>
     <p>Adjuntá el logo de tu empresa y mirá cómo quedaría grabado en cada cuero.</p>
@@ -1216,7 +1217,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
       <li><i aria-hidden="true">V</i><div><h3>Packaging a demanda</h3><p>Si lo necesitás, resolvemos la entrega de tu producto personalizado con un packaging acorde.</p></div></li>
     </ol>
   </div>
-  <div class="foto"><img src="img/proceso-grabados.jpg" alt="Carpeta de cuero con recortes de prueba grabados con distintas marcas" width="1200" height="1607" style="object-position:50% 45%" loading="lazy" decoding="async"></div>
+  <div class="foto"><img src="proceso-grabados.jpg" alt="Carpeta de cuero con recortes de prueba grabados con distintas marcas" width="1200" height="1607" style="object-position:50% 45%" loading="lazy" decoding="async"></div>
 </section>
 
 <!-- NOSOTRAS -->
@@ -1234,8 +1235,8 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
 </style>
 <section class="nosotras" id="nosotras">
   <div class="pase" role="group" aria-label="Fotos del atelier">
-    <img src="img/nosotras-1.jpg" alt="Muestras de cuero de distintos colores sobre una mesa, con un mate" width="1700" height="949" style="object-position:44% 50%" loading="lazy" decoding="async">
-    <img src="img/nosotras-2.jpg" alt="Manos midiendo un cuño de metal sobre una pieza de cuero" width="1700" height="949" style="object-position:52% 50%" loading="lazy" decoding="async">
+    <img src="nosotras-1.jpg" alt="Muestras de cuero de distintos colores sobre una mesa, con un mate" width="1700" height="949" style="object-position:44% 50%" loading="lazy" decoding="async">
+    <img src="nosotras-2.jpg" alt="Manos midiendo un cuño de metal sobre una pieza de cuero" width="1700" height="949" style="object-position:52% 50%" loading="lazy" decoding="async">
     <div class="puntos"></div>
   </div>
   <div class="texto">
@@ -1252,12 +1253,12 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
 <!-- CONTACTO -->
 <style>
 /* Foto real de fondo: texto sobre el cuero oscuro, hebilla a la derecha. La barra sigue siendo el único chocolate liso */
-.contacto{display:grid;align-items:center;min-height:clamp(520px,42.9vw,820px);padding:clamp(56px,6vw,96px) var(--lado);background:#2c1b14 url(img/contacto-hebilla.jpg) 100% 50%/cover;color:#fffaf2}
+.contacto{display:grid;align-items:center;min-height:clamp(520px,42.9vw,820px);padding:clamp(56px,6vw,96px) var(--lado);background:#2c1b14 url(contacto-hebilla.jpg) 100% 50%/cover;color:#fffaf2}
 .contacto .dentro{width:min(46%,600px)}
 .contacto h2{font-size:clamp(32px,3.7vw,56px);margin:0 0 clamp(28px,2.8vw,42px);text-wrap:balance}
 .contacto ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:1180px){.contacto{background-position:15% 50%}.contacto ul{grid-template-columns:minmax(0,320px)}}
-@media(max-width:820px){.contacto{display:block;min-height:0;padding:clamp(250px,66vw,520px) var(--margen) 64px;background:linear-gradient(transparent calc(clamp(250px,66vw,520px) - 130px),#2c1b14 calc(clamp(250px,66vw,520px) - 14px)),#2c1b14 url(img/contacto-hebilla-cel.jpg) 50% 0/auto clamp(290px,76vw,640px) no-repeat}.contacto .dentro{width:auto}.contacto ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.contacto{display:block;min-height:0;padding:clamp(250px,66vw,520px) var(--margen) 64px;background:linear-gradient(transparent calc(clamp(250px,66vw,520px) - 130px),#2c1b14 calc(clamp(250px,66vw,520px) - 14px)),#2c1b14 url(contacto-hebilla-cel.jpg) 50% 0/auto clamp(290px,76vw,640px) no-repeat}.contacto .dentro{width:auto}.contacto ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.contacto ul{grid-template-columns:minmax(0,1fr)}}
 .contacto .boton{background:var(--papel);color:var(--marron);border-color:var(--papel);width:100%;min-height:56px;padding-inline:12px} .contacto .boton:hover{background:var(--crema)}
 .contacto :focus-visible{outline-color:#fffaf2}
@@ -1339,8 +1340,8 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   let lector;
   const leerPDF = async archivo => {
     // El lector de PDF se carga solo cuando hace falta
-    lector ??= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'js/pdf.min.js'; s.onload = () => ok(window.pdfjsLib); s.onerror = () => { lector = null; mal(new Error('lector')); }; document.head.append(s); });
-    const pdf = await lector; pdf.GlobalWorkerOptions.workerSrc = 'js/pdf.worker.min.js';
+    lector ??= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'pdf.min.js'; s.onload = () => ok(window.pdfjsLib); s.onerror = () => { lector = null; mal(new Error('lector')); }; document.head.append(s); });
+    const pdf = await lector; pdf.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
     const tarea = pdf.getDocument({ data: await archivo.arrayBuffer(), isEvalSupported: false });
     try {
       const pagina = await (await tarea.promise).getPage(1), base = pagina.getViewport({ scale: 1 });
