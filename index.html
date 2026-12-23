@@ -85,14 +85,16 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 <style>
 .portada{display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:min(calc(100svh - 60px),800px);background:var(--crema)}
 .portada .texto{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5vw,72px) var(--margen) clamp(36px,5vw,72px) var(--lado)}
-.portada .elefe{font:clamp(58px,8.6vw,132px)/1 var(--marca);letter-spacing:.2em;margin:0 -.2em 0 0;color:var(--tabaco);white-space:nowrap}
+/* Logo con las medidas de la tapa del catálogo: ELEFE en Marcellus, bajada en Forum a un sexto, los dos con espaciado 300 */
+.marca{--logo:clamp(84px,7.7vw,118px)}
+.portada .elefe{font:var(--logo)/1 var(--titulo);letter-spacing:.3em;margin:0 -.3em 0 0;color:var(--tabaco);white-space:nowrap}
 /* ELEFE y "Atelier de regalos" centrados en la parte crema (los márgenes negativos descuentan el espacio de la última letra) */
 .marca{display:grid;justify-items:center;margin:0 calc(-1*var(--margen)) clamp(30px,5vw,60px) calc(-1*var(--lado))}
-.portada .atelier{font:clamp(15px,1.75vw,25px)/1.3 var(--marca);letter-spacing:.2em;text-transform:uppercase;margin:12px -.2em 0 0;color:var(--tabaco);white-space:nowrap}
+.portada .atelier{font:calc(var(--logo)/6)/1 var(--marca);letter-spacing:.3em;text-transform:uppercase;margin:calc(var(--logo)*.2085) -.3em 0 0;color:var(--tabaco);white-space:nowrap}
 .portada h1{font-size:clamp(26px,2.7vw,38px);margin-bottom:18px;max-width:16em}
 .portada .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .portada .foto{position:relative;min-height:320px} .portada .foto img{position:absolute;inset:0;object-position:50% 50%}
-@media(max-width:820px){.portada{grid-template-columns:minmax(0,1fr);min-height:0}.portada .elefe{font-size:25.5vw;letter-spacing:.16em;margin-right:-.16em}.portada .atelier{font-size:6vw;letter-spacing:.17em;margin-right:-.17em}.portada .foto{aspect-ratio:4/5}}
+@media(max-width:820px){.portada{grid-template-columns:minmax(0,1fr);min-height:0}.marca{--logo:22vw}.portada .foto{aspect-ratio:4/5}}
 </style>
 <section class="portada" id="inicio">
   <div class="texto">
@@ -146,8 +148,8 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 .perdida{position:absolute;z-index:-1;height:auto;max-width:none;pointer-events:none;mix-blend-mode:multiply;opacity:.9}
 .capitulo .perdida{width:clamp(130px,19vw,330px);top:-34px;right:clamp(-70px,-1.5vw,-20px);transform:rotate(-9deg)}
 .carta .perdida{width:clamp(190px,33vw,560px);top:clamp(-150px,-8.5vw,-50px);right:clamp(-110px,-5vw,-40px);transform:rotate(8deg)}
-.capitulo h2{font:clamp(44px,10.5vw,150px)/1 var(--marca);letter-spacing:.22em;padding-left:.22em;text-transform:uppercase}
-.capitulo.largo h2{font-size:clamp(33px,7.6vw,112px)}
+.capitulo h2{font:clamp(38px,9vw,129px)/1 var(--titulo);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase}
+.capitulo.largo h2{font-size:clamp(28px,6.5vw,96px)}
 .capitulo p{font:clamp(16px,2vw,26px)/1.4 var(--marca);letter-spacing:.16em;text-transform:uppercase;margin:22px auto 0}
 /* Todas las fotos de una fila miden lo mismo de alto (--alto), sin importar el largo del nombre */
 .piezas{container-type:inline-size;--alto:calc((100cqw - 48px)*.3125);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 16px;padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,104px)}
@@ -1269,7 +1271,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
 @media(max-width:620px){.contacto ul{grid-template-columns:minmax(0,1fr)}}
 .contacto .boton{background:var(--papel);color:var(--marron);border-color:var(--papel);width:100%;min-height:56px;padding-inline:12px} .contacto .boton:hover{background:var(--crema)}
 .contacto :focus-visible{outline-color:#fffaf2}
-.pie{background:var(--crema);text-align:center;padding:48px 16px 56px} .pie .elefe{font:44px/1 var(--marca);letter-spacing:.24em;margin:0 0 12px;padding-left:.24em;max-width:none;color:var(--tabaco)} .pie p{margin:0 auto;font-size:14px}
+.pie{background:var(--crema);text-align:center;padding:48px 16px 56px} .pie .elefe{font:40px/1 var(--titulo);letter-spacing:.3em;margin:0 0 12px;padding-left:.3em;max-width:none;color:var(--tabaco)} .pie p{margin:0 auto;font-size:14px}
 </style>
 <section class="contacto" id="contacto">
   <div class="dentro">
