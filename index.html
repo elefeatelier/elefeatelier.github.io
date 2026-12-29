@@ -183,7 +183,7 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 .capitulo p{font:clamp(16px,2vw,26px)/1.4 var(--marca);letter-spacing:.16em;text-transform:uppercase;margin:22px auto 0}
 /* Todas las fotos de una fila miden lo mismo de alto (--alto), sin importar el largo del nombre */
 .piezas{container-type:inline-size;--alto:calc((100cqw - 48px)*.3125);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 16px;padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,104px)}
-.ayuda{padding-top:clamp(28px,4vw,48px);margin-bottom:-12px}
+.ayuda{padding-top:clamp(28px,4vw,48px);margin-bottom:-12px;max-width:none} .ayuda b{display:block;font-weight:600;margin-top:4px}
 .pieza{grid-column:span 3} .pieza.ancha{grid-column:span 6} .pieza.tercio{grid-column:span 4}
 .pieza>[data-abre]{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .marco{display:block;position:relative;overflow:hidden;height:var(--alto);background:var(--crema)}
@@ -238,7 +238,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 <section id="cuero">
   <div class="capitulo"><img class="perdida" src="muestras-tierra.jpg" alt="" width="900" height="1268" loading="lazy"><h2>Cuero</h2><p>Escritorio, bolsillo y viaje</p></div>
   <div class="ancho">
-    <p class="ayuda">Tocá una pieza para ver materiales, medidas y cueros, y para probar tu logo. Con el + la sumás a&nbsp;tu&nbsp;pedido.</p>
+    <p class="ayuda">Tocá una pieza para ver materiales, medidas y cueros, y para probar tu logo.<b>Con el + la sumás a tu pedido.</b></p>
     <div class="piezas">
       <!-- Bolso de viaje -->
       <article class="pieza ancha" data-cueros="LFE|LFP|Gamuza|Vintage">
