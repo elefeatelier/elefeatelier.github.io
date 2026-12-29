@@ -71,7 +71,7 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 @media(max-width:520px){.barra .ancho{padding-inline:14px;gap:0}.barra .lf{display:none}.barra nav{flex:1;justify-content:space-between;gap:8px}.barra nav a{font-size:13px}}
 @media(max-width:380px){.barra nav{gap:4px}.barra nav a{font-size:12px}}
 </style>
-<header class="barra">
+<header class="barra sobre">
   <div class="ancho">
     <a class="lf" href="#inicio" aria-label="ELEFE, ir al inicio"><svg><use href="#lf"/></svg></a>
     <nav aria-label="Secciones">
@@ -83,18 +83,33 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 <main>
 <!-- PORTADA -->
 <style>
-.portada{display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:min(calc(100svh - 60px),800px);background:var(--crema)}
-.portada .texto{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5vw,72px) var(--margen) clamp(36px,5vw,72px) var(--lado)}
-/* Logo con las medidas de la tapa del catálogo: ELEFE en Marcellus, bajada en Forum a un sexto, los dos con espaciado 300 */
-.marca{--logo:clamp(84px,7.7vw,118px)}
-.portada .elefe{font:var(--logo)/1 var(--titulo);letter-spacing:.3em;margin:0 -.3em 0 0;color:var(--tabaco);white-space:nowrap}
-/* ELEFE y "Atelier de regalos" centrados en la parte crema (los márgenes negativos descuentan el espacio de la última letra) */
-.marca{display:grid;justify-items:center;margin:0 calc(-1*var(--margen)) clamp(30px,5vw,60px) calc(-1*var(--lado))}
-.portada .atelier{font:calc(var(--logo)/6)/1 var(--marca);letter-spacing:.3em;text-transform:uppercase;margin:calc(var(--logo)*.2085) -.3em 0 0;color:var(--tabaco);white-space:nowrap}
-.portada h1{font-size:clamp(26px,2.7vw,38px);margin-bottom:18px;max-width:16em}
-.portada .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.portada .foto{position:relative;min-height:320px} .portada .foto img{position:absolute;inset:0;object-position:50% 50%}
-@media(max-width:820px){.portada{grid-template-columns:minmax(0,1fr);min-height:0}.marca{--logo:22vw}.portada .foto{aspect-ratio:4/5}}
+/* La foto ocupa toda la pantalla y el menú va transparente encima hasta que se baja */
+.barra{margin-bottom:-60px;transition:background .3s} .barra.sobre{background:transparent}
+.portada{position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;min-height:min(100svh,900px);background:#241510;color:#fffaf2}
+.portada .foto{position:absolute;inset:0;z-index:-1;overflow:hidden} .portada .foto img{position:absolute;inset:0;object-position:44% 50%}
+/* La foto se acerca y se aleja muy despacio, y una luz la cruza cada tanto: suave sobre el cuero, brillante sobre la hebilla (la máscara es la forma del metal) */
+.portada .mueve,.portada .luz,.portada .brillo{position:absolute;inset:0}
+.portada .mueve{transform-origin:58% 46%;animation:acerca 16s ease-in-out infinite alternate;will-change:transform}
+.portada .luz,.portada .brillo{overflow:hidden;pointer-events:none}
+.portada .luz{mix-blend-mode:soft-light} .portada .brillo{mix-blend-mode:color-dodge;--m:url(data:image/webp;base64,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);-webkit-mask:var(--m) 44% 50%/cover no-repeat;mask:var(--m) 44% 50%/cover no-repeat}
+.portada .luz::before,.portada .brillo::before{content:"";position:absolute;inset:-20% auto -20% 0;width:46%;transform:translateX(-130%) skewX(-18deg);animation:cruza 9s 1.2s cubic-bezier(.45,.05,.4,1) infinite}
+.portada .luz::before{background:linear-gradient(90deg,transparent,rgb(255 200 158/.66) 50%,transparent)}
+.portada .brillo::before{background:linear-gradient(90deg,#000 8%,#242d3c 34%,#525f82 50%,#242d3c 66%,#000 92%)}
+.portada.quieta .mueve,.portada.quieta .luz::before,.portada.quieta .brillo::before{animation-play-state:paused}
+@keyframes acerca{from{transform:scale(1.01)}to{transform:scale(1.12) rotate(-.7deg)}}
+@keyframes cruza{0%{transform:translateX(-130%) skewX(-18deg)}62%,100%{transform:translateX(300%) skewX(-18deg)}}
+.portada .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(28 16 10/.55),transparent 22%),linear-gradient(90deg,rgb(34 20 13/.55),transparent 58%)}
+.portada .texto{padding:clamp(96px,12vh,140px) var(--margen) clamp(56px,8vh,96px) var(--lado)}
+/* Logo con las medidas de la tapa del catálogo: ELEFE en Marcellus, bajada en Forum a un sexto, los dos con espaciado 300 y centrados entre sí */
+.marca{--logo:clamp(96px,10.4vw,164px);display:grid;justify-items:center;width:max-content;margin:0 0 clamp(34px,5vw,64px)}
+.portada .elefe{font:var(--logo)/1 var(--titulo);letter-spacing:.3em;margin:0 -.3em 0 0;white-space:nowrap}
+.portada .atelier{font:calc(var(--logo)/6)/1 var(--marca);letter-spacing:.3em;text-transform:uppercase;margin:calc(var(--logo)*.2085) -.3em 0 0;white-space:nowrap}
+.portada h1{font-size:clamp(26px,2.7vw,38px);margin-bottom:18px;max-width:16em} .portada .texto>p{max-width:46ch;text-wrap:balance}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.portada .boton{background:#fffaf2;color:var(--marron);border-color:#fffaf2} .portada .boton:hover{background:var(--crema)}
+.portada .boton.claro{background:transparent;color:#fffaf2;border-color:rgb(255 250 242/.7)} .portada .boton.claro:hover{background:#fffaf2;color:var(--marron)}
+.portada :focus-visible{outline-color:#fffaf2}
+@media(max-width:820px){.portada{min-height:0}.portada .foto{inset:0 0 auto;height:92vw}.portada .brillo{--m:url(data:image/webp;base64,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)}.portada .foto::after{background:linear-gradient(180deg,rgb(28 16 10/.6),transparent 26%,transparent 52%,#241510 99%)}.portada .texto{padding:74vw var(--margen) 52px}.marca{--logo:22vw;margin-inline:auto}}
 </style>
 <section class="portada" id="inicio">
   <div class="texto">
@@ -109,32 +124,32 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
       <a class="boton claro" href="#cuero">Ver el catálogo</a>
     </div>
   </div>
-  <div class="foto"><img src="bolso-de-viaje-3.jpg" alt="Tres bolsos de viaje de cuero en marrón, verde y borravino" width="1123" height="1589" fetchpriority="high"></div>
+  <div class="foto"><div class="mueve"><picture><source media="(max-width:820px)" srcset="contacto-hebilla-cel.jpg" width="1000" height="735"><img src="contacto-hebilla.jpg" alt="Hebilla dorada en la correa de un bolso de cuero marrón" width="2200" height="945" fetchpriority="high"></picture><i class="luz"></i><i class="brillo"></i></div></div>
 </section>
 
 <!-- QUIÉNES SOMOS -->
 <style>
-.somos{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);background:var(--papel)}
-.somos .panel{position:relative;min-height:260px;display:grid;place-items:center;background:var(--cuero) url(cuero-tostado.jpg) center/cover}
-.somos .panel svg{width:clamp(84px,10vw,132px);aspect-ratio:104/144;color:#000;filter:url(#grabado)}
-.somos .texto{padding:clamp(48px,7vw,104px) var(--lado) clamp(48px,7vw,104px) var(--margen)}
-.somos h2{margin-bottom:22px}
+.somos{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);background:var(--papel)}
+/* Los tres bolsos: foto vertical, casi entera */
+.somos .panel{position:relative;overflow:hidden;min-height:clamp(520px,54vw,880px)} .somos .panel img{position:absolute;inset:0;object-position:50% 46%}
+.somos .texto{align-self:center;padding:clamp(48px,7vw,104px) var(--lado) clamp(48px,7vw,104px) clamp(28px,5vw,84px)}
+.somos h2{margin-bottom:22px} .somos .texto>p{text-wrap:balance}
 /* Marcellus no tiene negrita: se engrosa con un trazo del mismo color, proporcional al tamaño de la letra */
 .somos h2,.proceso h2{font-size:clamp(30px,3.6vw,52px);-webkit-text-stroke:.032em currentColor;letter-spacing:.008em}
 .tres h3,.pasos h3{-webkit-text-stroke:.038em currentColor;letter-spacing:.012em}
 .tres{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:860px}
-.tres li{border-top:1px solid var(--linea);padding-top:16px;font-size:15px;line-height:1.55} .tres li{container-type:inline-size} .tres h3{margin-bottom:8px;font-size:min(25px,10.6cqw);white-space:nowrap}
+.tres li{border-top:1px solid var(--linea);padding-top:16px;font-size:15px;line-height:1.55} .tres li{container-type:inline-size;text-wrap:balance} .tres h3{margin-bottom:8px;font-size:min(25px,10.6cqw);white-space:nowrap}
 .firma{font:26px/1.2 var(--titulo);margin:0 0 6px} .cargo{white-space:nowrap;font:min(17px,4.2vw)/1.35 var(--titulo);text-transform:uppercase;letter-spacing:.05em;margin:0}
-@media(max-width:820px){.somos{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:820px){.somos{grid-template-columns:minmax(0,1fr)}.somos .panel{min-height:0;aspect-ratio:1123/1420}.tres{grid-template-columns:minmax(0,1fr);gap:20px}}
 </style>
 <section class="somos" id="quienes-somos">
-  <div class="panel"><svg role="img" aria-label="Monograma LF grabado en cuero"><use href="#lf"/></svg></div>
+  <div class="panel"><img src="bolso-de-viaje-3.jpg" alt="Tres bolsos de viaje de cuero en marrón, verde y borravino" width="1123" height="1589" style="object-position:50% 46%" loading="lazy" decoding="async"></div>
   <div class="texto">
     <h2>Cada pedido se piensa a medida</h2>
     <p>Elegimos juntos el producto, el cuero y la forma de aplicar tu marca, con grabado con calor, estampado o bordado. Materiales nobles, terminaciones prolijas y producción local.</p>
     <ul class="tres">
       <li><h3>Materiales nobles</h3>Cueros y textiles elegidos uno por uno.</li>
-      <li><h3>Hecho en Argentina</h3>Producción local, cuidada en&nbsp;cada&nbsp;detalle.</li>
+      <li><h3>Hecho en Argentina</h3>Producción local, cuidada en cada detalle.</li>
       <li><h3>Tu marca, a medida</h3>Grabado en calor, láser, estampado o bordado con tu logo.</li>
     </ul>
   </div>
@@ -1276,13 +1291,13 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
 
 <!-- CONTACTO -->
 <style>
-/* Foto real de fondo: texto sobre el cuero oscuro, hebilla a la derecha. La barra sigue siendo el único chocolate liso */
-.contacto{display:grid;align-items:center;min-height:clamp(520px,42.9vw,820px);padding:clamp(56px,6vw,96px) var(--lado);background:#2c1b14 url(contacto-hebilla.jpg) 100% 50%/cover;color:#fffaf2}
+/* Bolso sobre la valija, a la derecha; el texto va sobre la parte oscura */
+.contacto{display:grid;align-items:center;min-height:clamp(520px,42.9vw,820px);padding:clamp(56px,6vw,96px) var(--lado);background:linear-gradient(90deg,#241510 19%,rgb(36 21 16/.6) 50%,transparent 74%),#241510 url(portada-bolso-de-viaje.jpg) 100% 22%/82% auto no-repeat;color:#fffaf2}
 .contacto .dentro{width:min(46%,600px)}
 .contacto h2{font-size:clamp(32px,3.7vw,56px);margin:0 0 clamp(28px,2.8vw,42px);text-wrap:balance}
 .contacto ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:1180px){.contacto{background-position:15% 50%}.contacto ul{grid-template-columns:minmax(0,320px)}}
-@media(max-width:820px){.contacto{display:block;min-height:0;padding:clamp(250px,66vw,520px) var(--margen) 64px;background:linear-gradient(transparent calc(clamp(250px,66vw,520px) - 130px),#2c1b14 calc(clamp(250px,66vw,520px) - 14px)),#2c1b14 url(contacto-hebilla-cel.jpg) 50% 0/auto clamp(290px,76vw,640px) no-repeat}.contacto .dentro{width:auto}.contacto ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.contacto{background-size:auto,auto 112%}.contacto ul{grid-template-columns:minmax(0,320px)}}
+@media(max-width:820px){.contacto{display:block;min-height:0;padding:clamp(250px,66vw,520px) var(--margen) 64px;background:linear-gradient(transparent calc(clamp(250px,66vw,520px) - 130px),#241510 calc(clamp(250px,66vw,520px) - 14px)),#241510 url(portada-bolso-de-viaje.jpg) 60% 0/auto clamp(290px,76vw,640px) no-repeat}.contacto .dentro{width:auto}.contacto ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.contacto ul{grid-template-columns:minmax(0,1fr)}}
 .contacto .boton{background:var(--papel);color:var(--marron);border-color:var(--papel);width:100%;min-height:56px;padding-inline:12px} .contacto .boton:hover{background:var(--crema)}
 .contacto :focus-visible{outline-color:#fffaf2}
@@ -1607,7 +1622,10 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
     if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) k = enlaces.length - 1;
     enlaces.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
-  let pedido = 0; addEventListener('scroll', () => { pedido ||= requestAnimationFrame(() => { pedido = 0; marcar(); }); }, { passive: true }); marcar();
+  // El menú va transparente mientras está sobre la foto de la portada
+  const barra = document.querySelector('.barra'), portada = document.querySelector('.portada');
+  const alBajar = () => { marcar(); barra.classList.toggle('sobre', scrollY < portada.offsetHeight - 90); portada.classList.toggle('quieta', scrollY > portada.offsetHeight); };
+  let pedido = 0; addEventListener('scroll', () => { pedido ||= requestAnimationFrame(() => { pedido = 0; alBajar(); }); }, { passive: true }); alBajar();
 
   // El desplazamiento suave se activa después de cargar, para que los enlaces directos abran sin moverse
   addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('suave'), 300));
