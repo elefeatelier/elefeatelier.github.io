@@ -1399,6 +1399,13 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   </ul>
   </div>
 </section>
+<!-- ESQUINAS: apenas redondeadas en botones y recuadros con información. Las fotos quedan rectas -->
+<style>
+.boton,.cerrar,.opciones button,.mover button,.flotante{border-radius:8px}
+.hoja{border-radius:12px} .hoja select,.hoja input,.justa,.sumar::before,.costura button,.elige .cuero,.mini{border-radius:7px} .flotante span{border-radius:5px}
+.cantidad{width:fit-content;border:1px solid var(--linea);border-radius:7px;overflow:hidden} .cantidad button{height:42px;border:0} .cantidad input{height:42px;min-height:42px;margin:0;border:0;border-inline:1px solid var(--linea);border-radius:0} .cantidad :focus-visible{outline-offset:-3px}
+@media(min-width:821px){dialog{border-radius:12px}}
+</style>
 </main>
 <footer class="pie">
   <p class="elefe">ELEFE</p>
