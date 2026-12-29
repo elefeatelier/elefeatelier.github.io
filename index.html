@@ -33,7 +33,7 @@ h2{font-size:clamp(30px,3.6vw,46px)} h3{font-size:22px} p{margin:0 0 1em;max-wid
 img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-underline-offset:.25em}
 :focus-visible{outline:2px solid var(--marron);outline-offset:3px}
 .rotulo{font:13px/1.4 var(--chica);letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:var(--marron);color:var(--papel);font:600 15px/1.2 var(--cuerpo);text-decoration:none;border:1px solid var(--marron)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:var(--marron);color:var(--papel);font:600 15px/1.2 var(--cuerpo);text-decoration:none;border:1px solid var(--marron);cursor:pointer}
 .boton:hover{background:#543826}
 .boton.claro{background:transparent;color:var(--marron)} .boton.claro:hover{background:var(--marron);color:var(--papel)}
 .ancho{padding-inline:var(--lado)}
@@ -185,17 +185,22 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 .piezas{container-type:inline-size;--alto:calc((100cqw - 48px)*.3125);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 16px;padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,104px)}
 .ayuda{padding-top:clamp(28px,4vw,48px);margin-bottom:-12px}
 .pieza{grid-column:span 3} .pieza.ancha{grid-column:span 6} .pieza.tercio{grid-column:span 4}
-.pieza>button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pieza>[data-abre]{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .marco{display:block;position:relative;overflow:hidden;height:var(--alto);background:var(--crema)}
 /* Movimiento: la foto se acerca despacio al pasar el mouse o apoyar el dedo */
 .marco img{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.pieza>button:hover .marco img{transform:scale(1.07)}} .pieza>button:active .marco img,.pieza>button:focus-visible .marco img{transform:scale(1.07)}
+@media(hover:hover){.pieza:has([data-abre]:hover) .marco img{transform:scale(1.07)}} .pieza>[data-abre]:active .marco img,.pieza>[data-abre]:focus-visible .marco img{transform:scale(1.07)}
 /* y al tocarla crece hasta convertirse en la ficha */
 ::view-transition-group(foto){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
 ::view-transition-old(foto),::view-transition-new(foto){height:100%;object-fit:cover;overflow:clip;animation-duration:.35s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
-.nombre{display:block;font:clamp(16px,1.45vw,20px)/1.25 var(--titulo);text-transform:uppercase;letter-spacing:.03em;padding-top:12px}
-.pieza>button:hover .nombre{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.nombre{display:block;font:clamp(16px,1.45vw,20px)/1.25 var(--titulo);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;padding:9px 0 6px}
+.al-pie{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-top:4px}
+/* El + que suma la pieza al pedido: al marcarla pasa a una tilde */
+.sumar{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-2px -4px 0 0;padding:0;border:0;background:none;color:var(--marron);cursor:pointer;touch-action:manipulation}
+.sumar::before{content:"";grid-area:1/1;width:34px;height:34px;border:1px solid var(--linea);transition:background .2s,border-color .2s} .sumar:hover::before{border-color:var(--marron)} .sumar[aria-pressed=true]::before{background:var(--marron);border-color:var(--marron)}
+.sumar svg{grid-area:1/1;position:relative;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6} .sumar .si{display:none} .sumar[aria-pressed=true]{color:var(--papel)} .sumar[aria-pressed=true] .no{display:none} .sumar[aria-pressed=true] .si{display:block}
+.pieza:has([data-abre]:hover) .nombre{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .dos-anchas .ancha .marco{aspect-ratio:16/9;height:auto}
 @media(max-width:820px){.piezas{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.pieza,.pieza.tercio{grid-column:span 1}.pieza.ancha,.pieza.tercio:last-child{grid-column:span 2}.marco{aspect-ratio:4/5;height:auto}.pieza.ancha .marco{aspect-ratio:16/11}.pieza.tercio:last-child .marco{aspect-ratio:5/4}}
 .perdida.tela{mix-blend-mode:normal;opacity:1} /* Los tres muestrarios cuelgan hasta la misma altura y las tres franjas miden lo mismo */
@@ -223,7 +228,7 @@ dialog:focus{outline:none} dialog::backdrop{background:rgb(50 32 20/.62)}
 dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{margin-bottom:5px} dt{display:inline;font-weight:600} dt::after{content:": "} dd{display:inline;margin:0}
 .muestras{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
 .muestras li{display:flex;gap:14px;align-items:center;line-height:1.35;font-size:14px} .muestras .cuero{width:60px;height:44px;flex:none} .muestras b{display:block;font:400 16px/1.3 var(--titulo)}
-.ficha .pedir{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:-1px;margin:0 -8px;padding:12px 8px 24px;background:var(--papel)} .ficha .pedir .boton{flex:1 1 auto;margin:0;padding:12px 14px;font-size:14px;white-space:nowrap}
+.ficha .pedir{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:-1px;margin:0 -8px;padding:12px 8px 24px;background:var(--papel)} .ficha .pedir .boton:is([href="#pedido"],[data-sumar]){order:-1;flex-basis:100%} .ficha .pedir .boton{flex:1 1 auto;margin:0;padding:12px 14px;font-size:14px;white-space:nowrap}
 .adjuntar{position:relative;cursor:pointer} .adjuntar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0} .adjuntar:has(:focus-visible){outline:2px solid var(--marron);outline-offset:3px}
 .fotos:focus-visible{outline-offset:-3px}
 .cerrar{position:absolute;top:12px;right:12px;min-height:44px;padding:0 18px;background:var(--papel);color:var(--marron);border:1px solid var(--linea);font:600 14px var(--cuerpo);cursor:pointer} .cerrar:hover{background:var(--crema)}
@@ -233,14 +238,14 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 <section id="cuero">
   <div class="capitulo"><img class="perdida" src="muestras-tierra.jpg" alt="" width="900" height="1268" loading="lazy"><h2>Cuero</h2><p>Escritorio, bolsillo y viaje</p></div>
   <div class="ancho">
-    <p class="ayuda">Tocá una pieza para ver materiales, medidas y cueros, y para probar tu logo.</p>
+    <p class="ayuda">Tocá una pieza para ver materiales, medidas y cueros, y para probar tu logo. Con el + la sumás a&nbsp;tu&nbsp;pedido.</p>
     <div class="piezas">
       <!-- Bolso de viaje -->
-      <article class="pieza ancha">
-        <button type="button" data-abre="bolso-de-viaje">
+      <article class="pieza ancha" data-cueros="LFE|LFP|Gamuza|Vintage">
+        <button type="button" data-abre="bolso-de-viaje" aria-label="Bolso de viaje">
           <span class="marco"><img src="bolso-de-viaje-1.jpg" alt="Bolso de viaje de gamuza verde" width="1120" height="626" loading="lazy" decoding="async"></span>
-          <span class="nombre">Bolso de viaje</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="bolso-de-viaje">Bolso de viaje</span><button type="button" class="sumar" data-sumar="bolso-de-viaje" aria-pressed="false" aria-label="Sumar Bolso de viaje a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="bolso-de-viaje" aria-labelledby="bolso-de-viaje-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -267,18 +272,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:0;--f:3"></i><span><b>Línea Vintage</b>Fino y maleable, textura brillosa u opaca</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Bolso de viaje" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Bolso%20de%20viaje.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="bolso-de-viaje">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Bolso de viaje" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Bolso%20de%20viaje.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Porta laptop -->
-      <article class="pieza">
-        <button type="button" data-abre="porta-laptop">
+      <article class="pieza" data-cueros="LFE|LFP|Gamuza|Vintage">
+        <button type="button" data-abre="porta-laptop" aria-label="Porta laptop">
           <span class="marco"><img src="porta-laptop-1.jpg" alt="Porta laptop de cuero marrón, cerrado como un sobre" width="960" height="536" loading="lazy" decoding="async"></span>
-          <span class="nombre">Porta laptop</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="porta-laptop">Porta laptop</span><button type="button" class="sumar" data-sumar="porta-laptop" aria-pressed="false" aria-label="Sumar Porta laptop a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="porta-laptop" aria-labelledby="porta-laptop-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -303,18 +308,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:0;--f:3"></i><span><b>Línea Vintage</b>Fino y maleable, textura brillosa u opaca</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Porta laptop" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Porta%20laptop.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="porta-laptop">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Porta laptop" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Porta%20laptop.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Neceser -->
-      <article class="pieza">
-        <button type="button" data-abre="neceser">
+      <article class="pieza" data-cueros="LFP|Gamuza|SAS|SAG">
+        <button type="button" data-abre="neceser" aria-label="Neceser">
           <span class="marco"><img src="neceser-2.jpg" alt="Tres neceseres en negro, suela y marrón" width="444" height="993" style="object-position:50% 47%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Neceser</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="neceser">Neceser</span><button type="button" class="sumar" data-sumar="neceser" aria-pressed="false" aria-label="Sumar Neceser a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="neceser" aria-labelledby="neceser-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -340,18 +345,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:1"></i><span><b>Línea SAG</b>Liso, brillo sutil</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Neceser" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Neceser.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="neceser">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Neceser" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Neceser.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Estuche de vino y copas -->
-      <article class="pieza">
-        <button type="button" data-abre="estuche-de-vino-y-copas">
+      <article class="pieza" data-cueros="SAE (engrasado)">
+        <button type="button" data-abre="estuche-de-vino-y-copas" aria-label="Estuche de vino y copas">
           <span class="marco"><img src="estuche-vino-copas-1.jpg" alt="Estuche de cuero cerrado, con doble correa y hebillas" width="712" height="626" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Estuche de vino y copas</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="estuche-de-vino-y-copas">Estuche de vino y copas</span><button type="button" class="sumar" data-sumar="estuche-de-vino-y-copas" aria-pressed="false" aria-label="Sumar Estuche de vino y copas a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="estuche-de-vino-y-copas" aria-labelledby="estuche-de-vino-y-copas-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -372,18 +377,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:2"></i><span><b>Línea SAE (engrasado)</b>Textura golpeada, opaca y rústica</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Estuche de vino y copas" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Estuche%20de%20vino%20y%20copas.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="estuche-de-vino-y-copas">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Estuche de vino y copas" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Estuche%20de%20vino%20y%20copas.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Estuche de vino -->
-      <article class="pieza">
-        <button type="button" data-abre="estuche-de-vino">
+      <article class="pieza" data-cueros="LFP|Gamuza|SAS|SAG">
+        <button type="button" data-abre="estuche-de-vino" aria-label="Estuche de vino">
           <span class="marco"><img src="estuche-vino.jpg" alt="Dos fundas de cuero para botella, borravino y verde" width="720" height="1280" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Estuche de vino</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="estuche-de-vino">Estuche de vino</span><button type="button" class="sumar" data-sumar="estuche-de-vino" aria-pressed="false" aria-label="Sumar Estuche de vino a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="estuche-de-vino" aria-labelledby="estuche-de-vino-t">
           <div class="ficha">
             <div class="fotos">
@@ -405,18 +410,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:1"></i><span><b>Línea SAG</b>Liso, brillo sutil</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Estuche de vino" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Estuche%20de%20vino.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="estuche-de-vino">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Estuche de vino" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Estuche%20de%20vino.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Matera canasta -->
-      <article class="pieza ancha">
-        <button type="button" data-abre="matera-canasta">
+      <article class="pieza ancha" data-cueros="SAE (engrasado)">
+        <button type="button" data-abre="matera-canasta" aria-label="Matera canasta">
           <span class="marco"><img src="matera-canasta.jpg" alt="Matera canasta de cuero negro con remaches de bronce" width="1300" height="726" loading="lazy" decoding="async"></span>
-          <span class="nombre">Matera canasta</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="matera-canasta">Matera canasta</span><button type="button" class="sumar" data-sumar="matera-canasta" aria-pressed="false" aria-label="Sumar Matera canasta a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="matera-canasta" aria-labelledby="matera-canasta-t">
           <div class="ficha">
             <div class="fotos">
@@ -436,18 +441,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:2"></i><span><b>Línea SAE (engrasado)</b>Textura golpeada, opaca y rústica</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Matera canasta" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20canasta.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="matera-canasta">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Matera canasta" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20canasta.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Matera S -->
-      <article class="pieza">
-        <button type="button" data-abre="matera-s">
+      <article class="pieza" data-cueros="SAE (engrasado)">
+        <button type="button" data-abre="matera-s" aria-label="Matera S">
           <span class="marco"><img src="matera-s.jpg" alt="Matera S de cuero con termo y mate" width="896" height="1200" style="object-position:50% 40%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Matera S</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="matera-s">Matera S</span><button type="button" class="sumar" data-sumar="matera-s" aria-pressed="false" aria-label="Sumar Matera S a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="matera-s" aria-labelledby="matera-s-t">
           <div class="ficha">
             <div class="fotos">
@@ -468,18 +473,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:2"></i><span><b>Línea SAE (engrasado)</b>Textura golpeada, opaca y rústica</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Matera S" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20S.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="matera-s">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Matera S" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20S.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Matera U -->
-      <article class="pieza">
-        <button type="button" data-abre="matera-u">
+      <article class="pieza" data-cueros="SAS|SAG">
+        <button type="button" data-abre="matera-u" aria-label="Matera U">
           <span class="marco"><img src="matera-u-1.jpg" alt="Matera U color suela colgada de un gancho" width="566" height="1024" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Matera U</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="matera-u">Matera U</span><button type="button" class="sumar" data-sumar="matera-u" aria-pressed="false" aria-label="Sumar Matera U a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="matera-u" aria-labelledby="matera-u-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -501,18 +506,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:1"></i><span><b>Línea SAG</b>Liso, brillo sutil</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Matera U" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20U.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="matera-u">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Matera U" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20U.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Yerbera -->
-      <article class="pieza">
-        <button type="button" data-abre="yerbera">
+      <article class="pieza" data-cueros="SAS|SAG|Gamuza">
+        <button type="button" data-abre="yerbera" aria-label="Yerbera">
           <span class="marco"><img src="yerbera.jpg" alt="Tres yerberas de cuero en suela, beige y negro" width="840" height="1120" style="object-position:50% 60%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Yerbera</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="yerbera">Yerbera</span><button type="button" class="sumar" data-sumar="yerbera" aria-pressed="false" aria-label="Sumar Yerbera a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="yerbera" aria-labelledby="yerbera-t">
           <div class="ficha">
             <div class="fotos">
@@ -533,18 +538,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:3;--f:3"></i><span><b>Línea Gamuza</b>Fina y maleable</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Yerbera" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Yerbera.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="yerbera">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Yerbera" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Yerbera.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Portamate auto -->
-      <article class="pieza">
-        <button type="button" data-abre="portamate-auto">
+      <article class="pieza" data-cueros="SAE (engrasado)">
+        <button type="button" data-abre="portamate-auto" aria-label="Portamate auto">
           <span class="marco"><img src="portamate-auto-1.jpg" alt="Portamate de cuero color suela" width="1024" height="572" style="object-position:38% 50%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Portamate auto</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="portamate-auto">Portamate auto</span><button type="button" class="sumar" data-sumar="portamate-auto" aria-pressed="false" aria-label="Sumar Portamate auto a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="portamate-auto" aria-labelledby="portamate-auto-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -564,18 +569,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:2"></i><span><b>Línea SAE (engrasado)</b>Textura golpeada, opaca y rústica</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Portamate auto" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Portamate%20auto.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="portamate-auto">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Portamate auto" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Portamate%20auto.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Porta pasaporte -->
-      <article class="pieza ancha">
-        <button type="button" data-abre="porta-pasaporte">
+      <article class="pieza ancha" data-cueros="SAS|SAG">
+        <button type="button" data-abre="porta-pasaporte" aria-label="Porta pasaporte">
           <span class="marco"><img src="porta-pasaporte.jpg" alt="Porta pasaporte de cuero, abierto y cerrado" width="1300" height="725" style="object-position:60% 50%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Porta pasaporte</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="porta-pasaporte">Porta pasaporte</span><button type="button" class="sumar" data-sumar="porta-pasaporte" aria-pressed="false" aria-label="Sumar Porta pasaporte a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="porta-pasaporte" aria-labelledby="porta-pasaporte-t">
           <div class="ficha">
             <div class="fotos">
@@ -596,18 +601,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:1"></i><span><b>Línea SAG</b>Liso, brillo sutil</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Porta pasaporte" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Porta%20pasaporte.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="porta-pasaporte">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Porta pasaporte" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Porta%20pasaporte.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Porta anotador -->
-      <article class="pieza">
-        <button type="button" data-abre="porta-anotador">
+      <article class="pieza" data-cueros="SAS|SAG">
+        <button type="button" data-abre="porta-anotador" aria-label="Porta anotador">
           <span class="marco"><img src="porta-anotador-1.jpg" alt="Porta anotador de cuero sobre un tronco" width="726" height="1300" style="object-position:50% 52%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Porta anotador</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="porta-anotador">Porta anotador</span><button type="button" class="sumar" data-sumar="porta-anotador" aria-pressed="false" aria-label="Sumar Porta anotador a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="porta-anotador" aria-labelledby="porta-anotador-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -630,18 +635,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:4;--f:1"></i><span><b>Línea SAG</b>Liso, brillo sutil</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Porta anotador" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Porta%20anotador.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="porta-anotador">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Porta anotador" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Porta%20anotador.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Llaveros -->
-      <article class="pieza">
-        <button type="button" data-abre="llaveros">
+      <article class="pieza" data-cueros="SAS">
+        <button type="button" data-abre="llaveros" aria-label="Llaveros">
           <span class="marco"><img src="llaveros-1.jpg" alt="Mano con cuatro llaveros de cuero negro grabados" width="896" height="1200" loading="lazy" decoding="async"></span>
-          <span class="nombre">Llaveros</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="llaveros">Llaveros</span><button type="button" class="sumar" data-sumar="llaveros" aria-pressed="false" aria-label="Sumar Llaveros a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="llaveros" aria-labelledby="llaveros-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -663,18 +668,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:0;--f:2"></i><span><b>Línea SAS</b>Textura golpeada opaca</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Llaveros" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Llaveros.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="llaveros">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Llaveros" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Llaveros.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Juego de cartas y dados -->
-      <article class="pieza tercio">
-        <button type="button" data-abre="juego-de-cartas-y-dados">
+      <article class="pieza tercio" data-cueros="SAS|SAG">
+        <button type="button" data-abre="juego-de-cartas-y-dados" aria-label="Juego de cartas y dados">
           <span class="marco"><img src="juego-cartas-dados.jpg" alt="Estuche de cuero con cartas y dados, abierto" width="714" height="1280" style="object-position:50% 58%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Juego de cartas y dados</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="juego-de-cartas-y-dados">Juego de cartas y dados</span><button type="button" class="sumar" data-sumar="juego-de-cartas-y-dados" aria-pressed="false" aria-label="Sumar Juego de cartas y dados a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="juego-de-cartas-y-dados" aria-labelledby="juego-de-cartas-y-dados-t">
           <div class="ficha">
             <div class="fotos">
@@ -699,18 +704,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:3;--f:3"></i><span><b>Línea Gamuza</b>Fina y maleable</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Juego de cartas y dados" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Juego%20de%20cartas%20y%20dados.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="juego-de-cartas-y-dados">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Juego de cartas y dados" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Juego%20de%20cartas%20y%20dados.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Backgammon -->
-      <article class="pieza tercio">
-        <button type="button" data-abre="backgammon">
+      <article class="pieza tercio" data-cueros="SAS|SAG">
+        <button type="button" data-abre="backgammon" aria-label="Backgammon">
           <span class="marco"><img src="backgammon-1.jpg" alt="Tablero de backgammon de cuero desplegado y otro enrollado" width="566" height="1024" style="object-position:50% 78%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Backgammon</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="backgammon">Backgammon</span><button type="button" class="sumar" data-sumar="backgammon" aria-pressed="false" aria-label="Sumar Backgammon a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="backgammon" aria-labelledby="backgammon-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -736,18 +741,18 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:3;--f:3"></i><span><b>Línea Gamuza</b>Fina y maleable</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Backgammon" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Backgammon.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="backgammon">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Backgammon" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Backgammon.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
         </dialog>
       </article>
       <!-- Riñonera -->
-      <article class="pieza tercio">
-        <button type="button" data-abre="rinonera">
+      <article class="pieza tercio" data-cueros="LFE|LFP|Gamuza|Vintage">
+        <button type="button" data-abre="rinonera" aria-label="Riñonera">
           <span class="marco"><img src="rinonera.jpg" alt="Riñonera de gamuza marrón, usada cruzada" width="739" height="1654" style="object-position:50% 57%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Riñonera</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="rinonera">Riñonera</span><button type="button" class="sumar" data-sumar="rinonera" aria-pressed="false" aria-label="Sumar Riñonera a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="rinonera" aria-labelledby="rinonera-t">
           <div class="ficha">
             <div class="fotos">
@@ -768,7 +773,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <li><i class="cuero" style="--c:0;--f:3"></i><span><b>Línea Vintage</b>Fino y maleable, textura brillosa u opaca</span></li>
               </ul>
               <p><a href="#cueros" data-cierra>Ver la carta de cueros completa</a></p>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Riñonera" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Ri%C3%B1onera.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="rinonera">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Riñonera" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Ri%C3%B1onera.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -785,10 +790,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
     <div class="piezas">
       <!-- Bolso de lona y cuero -->
       <article class="pieza">
-        <button type="button" data-abre="bolso-de-lona-y-cuero">
+        <button type="button" data-abre="bolso-de-lona-y-cuero" aria-label="Bolso de lona y cuero">
           <span class="marco"><img src="bolso-lona-1.jpg" alt="Bolso de lona verde con manijas de cuero" width="919" height="1300" style="object-position:50% 62%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Bolso de lona y cuero</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="bolso-de-lona-y-cuero">Bolso de lona y cuero</span><button type="button" class="sumar" data-sumar="bolso-de-lona-y-cuero" aria-pressed="false" aria-label="Sumar Bolso de lona y cuero a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="bolso-de-lona-y-cuero" aria-labelledby="bolso-de-lona-y-cuero-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -805,7 +810,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Dimensiones</dt><dd>50 x 35 x 30 cm</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Bolso de lona y cuero" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Bolso%20de%20lona%20y%20cuero.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="bolso-de-lona-y-cuero">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Bolso de lona y cuero" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Bolso%20de%20lona%20y%20cuero.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -813,10 +818,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Matera de lona y cuero -->
       <article class="pieza">
-        <button type="button" data-abre="matera-de-lona-y-cuero">
+        <button type="button" data-abre="matera-de-lona-y-cuero" aria-label="Matera de lona y cuero">
           <span class="marco"><img src="matera-lona-1.jpg" alt="Matera de lona verde con el logo de Madelan bordado" width="1300" height="726" loading="lazy" decoding="async"></span>
-          <span class="nombre">Matera de lona y cuero</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="matera-de-lona-y-cuero">Matera de lona y cuero</span><button type="button" class="sumar" data-sumar="matera-de-lona-y-cuero" aria-pressed="false" aria-label="Sumar Matera de lona y cuero a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="matera-de-lona-y-cuero" aria-labelledby="matera-de-lona-y-cuero-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -832,7 +837,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Dimensiones</dt><dd>32 x 34 x 15 cm</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Matera de lona y cuero" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20de%20lona%20y%20cuero.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="matera-de-lona-y-cuero">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Matera de lona y cuero" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Matera%20de%20lona%20y%20cuero.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -840,10 +845,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Tote bag con cuero -->
       <article class="pieza">
-        <button type="button" data-abre="tote-bag-con-cuero">
+        <button type="button" data-abre="tote-bag-con-cuero" aria-label="Tote bag con cuero">
           <span class="marco"><img src="tote-cuero-1.jpg" alt="Tote bag de lienzo con manijas de cuero y un logo bordado" width="492" height="825" style="object-position:50% 62%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Tote bag con cuero</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="tote-bag-con-cuero">Tote bag con cuero</span><button type="button" class="sumar" data-sumar="tote-bag-con-cuero" aria-pressed="false" aria-label="Sumar Tote bag con cuero a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="tote-bag-con-cuero" aria-labelledby="tote-bag-con-cuero-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -860,7 +865,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Manijas</dt><dd>Tela o cuero, con remaches de bronce</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado o estampa a uno o más colores</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Tote bag con cuero" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Tote%20bag%20con%20cuero.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="tote-bag-con-cuero">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Tote bag con cuero" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Tote%20bag%20con%20cuero.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -868,10 +873,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Tote bag -->
       <article class="pieza">
-        <button type="button" data-abre="tote-bag">
+        <button type="button" data-abre="tote-bag" aria-label="Tote bag">
           <span class="marco"><img src="tote-1.jpg" alt="Persona caminando con una tote bag de lienzo" width="492" height="825" style="object-position:50% 55%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Tote bag</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="tote-bag">Tote bag</span><button type="button" class="sumar" data-sumar="tote-bag" aria-pressed="false" aria-label="Sumar Tote bag a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="tote-bag" aria-labelledby="tote-bag-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -886,7 +891,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Material</dt><dd>Lienzo de algodón crudo</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado o estampa a uno o más colores</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Tote bag" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Tote%20bag.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="tote-bag">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Tote bag" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Tote%20bag.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -903,10 +908,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
     <div class="piezas dos-anchas">
       <!-- Camisas -->
       <article class="pieza ancha">
-        <button type="button" data-abre="camisas">
+        <button type="button" data-abre="camisas" aria-label="Camisas">
           <span class="marco"><img src="camisas-1.jpg" alt="Camisa celeste colgada contra una pared de piedra" width="1024" height="572" style="object-position:50% 40%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Camisas</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="camisas">Camisas</span><button type="button" class="sumar" data-sumar="camisas" aria-pressed="false" aria-label="Sumar Camisas a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="camisas" aria-labelledby="camisas-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -924,7 +929,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Diseño</dt><dd>A convenir</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado en bolsillo delantero o canesú trasero</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Camisas" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Camisas.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="camisas">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Camisas" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Camisas.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -932,10 +937,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Remeras -->
       <article class="pieza ancha">
-        <button type="button" data-abre="remeras">
+        <button type="button" data-abre="remeras" aria-label="Remeras">
           <span class="marco"><img src="remeras.jpg" alt="Nueve remeras de algodón dobladas, en distintos colores" width="1280" height="714" loading="lazy" decoding="async"></span>
-          <span class="nombre">Remeras</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="remeras">Remeras</span><button type="button" class="sumar" data-sumar="remeras" aria-pressed="false" aria-label="Sumar Remeras a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="remeras" aria-labelledby="remeras-t">
           <div class="ficha">
             <div class="fotos">
@@ -952,7 +957,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Color</dt><dd>A convenir</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado o estampado en serigrafía</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Remeras" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Remeras.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="remeras">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Remeras" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Remeras.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -960,10 +965,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Gorra vintage -->
       <article class="pieza">
-        <button type="button" data-abre="gorra-vintage">
+        <button type="button" data-abre="gorra-vintage" aria-label="Gorra vintage">
           <span class="marco"><img src="gorra-vintage-3.jpg" alt="Gorra vintage azul con bordados al frente y al costado" width="1300" height="727" style="object-position:58% 50%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Gorra vintage</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="gorra-vintage">Gorra vintage</span><button type="button" class="sumar" data-sumar="gorra-vintage" aria-pressed="false" aria-label="Sumar Gorra vintage a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="gorra-vintage" aria-labelledby="gorra-vintage-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -982,7 +987,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Colores</dt><dd>Consultar disponibilidad</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado al frente, costados y atrás</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Gorra vintage" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20vintage.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="gorra-vintage">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Gorra vintage" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20vintage.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -990,10 +995,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Gorra basic -->
       <article class="pieza">
-        <button type="button" data-abre="gorra-basic">
+        <button type="button" data-abre="gorra-basic" aria-label="Gorra basic">
           <span class="marco"><img src="gorra-basic-1.jpg" alt="Gorras básicas en negro, verde, azul y natural" width="836" height="1120" loading="lazy" decoding="async"></span>
-          <span class="nombre">Gorra basic</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="gorra-basic">Gorra basic</span><button type="button" class="sumar" data-sumar="gorra-basic" aria-pressed="false" aria-label="Sumar Gorra basic a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="gorra-basic" aria-labelledby="gorra-basic-t">
           <div class="ficha">
             <div class="fotos" tabindex="0">
@@ -1011,7 +1016,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Colores</dt><dd>Consultar disponibilidad</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado al frente, costados y atrás</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Gorra basic" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20basic.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="gorra-basic">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Gorra basic" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20basic.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -1019,10 +1024,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Gorra sport -->
       <article class="pieza">
-        <button type="button" data-abre="gorra-sport">
+        <button type="button" data-abre="gorra-sport" aria-label="Gorra sport">
           <span class="marco"><img src="gorra-sport.jpg" alt="Tres gorras sport con red, en azul, beige y gris" width="1300" height="726" style="object-position:52% 50%" loading="lazy" decoding="async"></span>
-          <span class="nombre">Gorra sport</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="gorra-sport">Gorra sport</span><button type="button" class="sumar" data-sumar="gorra-sport" aria-pressed="false" aria-label="Sumar Gorra sport a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="gorra-sport" aria-labelledby="gorra-sport-t">
           <div class="ficha">
             <div class="fotos">
@@ -1039,7 +1044,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Colores</dt><dd>Consultar disponibilidad</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado al frente, costados y atrás</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Gorra sport" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20sport.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="gorra-sport">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Gorra sport" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20sport.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -1047,10 +1052,10 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
       </article>
       <!-- Gorra combinada -->
       <article class="pieza">
-        <button type="button" data-abre="gorra-combinada">
+        <button type="button" data-abre="gorra-combinada" aria-label="Gorra combinada">
           <span class="marco"><img src="gorra-combinada.jpg" alt="Gorras combinadas con visera color suela" width="836" height="1120" loading="lazy" decoding="async"></span>
-          <span class="nombre">Gorra combinada</span>
         </button>
+        <div class="al-pie"><span class="nombre" data-abre="gorra-combinada">Gorra combinada</span><button type="button" class="sumar" data-sumar="gorra-combinada" aria-pressed="false" aria-label="Sumar Gorra combinada a mi pedido"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></button></div>
         <dialog id="gorra-combinada" aria-labelledby="gorra-combinada-t">
           <div class="ficha">
             <div class="fotos">
@@ -1067,7 +1072,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
                 <div><dt>Colores</dt><dd>Consultar disponibilidad</dd></div>
                 <div><dt>Personalización</dt><dd>Bordado al frente, costados y atrás</dd></div>
               </dl>
-              <div class="pedir"><a class="boton" target="_blank" rel="noopener" data-pieza="Gorra combinada" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20combinada.">Consultar por WhatsApp</a></div>
+              <div class="pedir"><button type="button" class="boton" data-sumar="gorra-combinada">Sumar a mi pedido</button><a class="boton" href="#pedido" data-cierra hidden>Sumado. Ver mi pedido</a><a class="boton claro" target="_blank" rel="noopener" data-pieza="Gorra combinada" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta%3A%20Gorra%20combinada.">Consultar por WhatsApp</a></div>
             </div>
           </div>
           <button type="button" class="cerrar" data-cierra>Cerrar</button>
@@ -1076,6 +1081,53 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
     </div>
   </div>
 </section>
+
+<!-- ARMÁ TU PEDIDO: las piezas se suman con el + de cada foto, desde su ficha o acá mismo. Todo sale en un solo mensaje de WhatsApp -->
+<style>
+.pedido{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:clamp(32px,5.5vw,88px);align-items:start;padding:clamp(60px,7.5vw,112px) var(--lado);background:#b98f63 url(data:image/webp;base64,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) center 0/480px;color:#2a1810} /* la hoja del pedido, apoyada sobre el cuero */
+.pedido .entrada{position:sticky;top:100px} .pedido h2{margin-bottom:18px} .pedido .entrada p{max-width:36ch;margin:0;text-wrap:balance}
+.hoja{background:var(--papel);color:var(--marron);box-shadow:0 1px 2px rgb(42 24 16/.3),0 18px 40px -14px rgb(42 24 16/.5);padding:clamp(20px,3vw,44px)} .hoja p{margin:0;max-width:none}
+.hoja .vacio{font:clamp(20px,1.8vw,25px)/1.35 var(--titulo);text-wrap:balance;margin-bottom:26px}
+.renglones{list-style:none;margin:0;padding:0} .renglones:empty{display:none}
+.renglones li{display:grid;grid-template-columns:76px minmax(0,1fr) auto 44px;gap:4px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linea)} .renglones li:first-child{padding-top:0}
+.renglones .mini{width:76px;height:76px} .renglones .que b{display:block;font:400 19px/1.25 var(--titulo)}
+.renglones .elige{display:flex;align-items:center;gap:10px;margin-top:8px} .renglones .elige .cuero{flex:none;width:50px;height:38px} .renglones .elige select{max-width:230px;min-height:40px;padding-block:6px;font-size:14px}
+.hoja select,.hoja input{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--linea);border-radius:0;background-color:var(--papel);color:var(--marron);font:400 16px/1.3 var(--cuerpo)} .hoja select:hover,.hoja input:hover{border-color:var(--marron)}
+.hoja select{appearance:none;padding-right:36px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%236b4a35' stroke-width='1.4'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px;cursor:pointer}
+.cantidad{display:flex} .cantidad button{width:44px;height:44px;padding:0;border:1px solid var(--linea);background:none;color:inherit;font:400 20px/1 var(--cuerpo);cursor:pointer;touch-action:manipulation} .cantidad button:hover{background:var(--crema)} .cantidad input{width:62px;min-height:44px;height:44px;margin:0 -1px;padding:0 4px;text-align:center;appearance:textfield;-moz-appearance:textfield} .cantidad input::-webkit-inner-spin-button{display:none}
+.sacar{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer} .sacar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6} .sacar:hover{background:var(--crema)}
+.hoja .rubro{display:block;font-weight:600;font-size:14px;margin-bottom:7px} .hoja .otra{display:block;max-width:360px} .con-piezas .otra{margin-top:24px}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid var(--linea)}
+.hoja .justa{background:var(--crema);padding:12px 14px;margin-top:16px;font-size:14px;line-height:1.5}
+.enviar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px} .enviar p{flex:1 1 220px;font-size:14px;line-height:1.5;text-wrap:balance}
+.vaciar{margin-top:18px;padding:10px 0;border:0;background:none;color:inherit;font:400 14px var(--cuerpo);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.flotante{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;min-height:52px;padding:0 20px;background:var(--marron);color:var(--papel);border:1px solid rgb(250 248 245/.35);font:600 15px/1 var(--cuerpo);text-decoration:none;transition:opacity .25s,transform .25s,visibility .25s} .flotante:hover{background:#543826} .flotante span{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;background:var(--papel);color:var(--marron);font-size:14px}
+.flotante.no{opacity:0;visibility:hidden;transform:translateY(12px)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1100px){.pedido{grid-template-columns:minmax(0,1fr);gap:30px}.pedido .entrada{position:static}.pedido .entrada p{max-width:56ch}}
+@media(max-width:620px){.datos{grid-template-columns:minmax(0,1fr);gap:16px}.renglones li{grid-template-columns:64px minmax(0,1fr) 44px;gap:10px 14px}.renglones .mini{width:64px;height:64px;grid-row:1/3;align-self:start}.renglones .que{grid-column:2/4;grid-row:1;padding-top:4px}.renglones .que b{padding-right:40px}.renglones .sacar{grid-column:3;grid-row:1;align-self:start;margin:-6px -10px 0 0}.renglones .cantidad{grid-column:2/4;grid-row:2}.renglones .elige select{max-width:none}.enviar .boton{width:100%}.hoja .otra{max-width:none}}
+</style>
+<section class="pedido" id="pedido">
+  <div class="entrada">
+    <h2>Armá tu pedido</h2>
+    <p>Sumá las piezas que te gustan, poné una cantidad aproximada y mandanos todo junto por WhatsApp. Te respondemos con&nbsp;una&nbsp;propuesta.</p>
+  </div>
+  <form class="hoja" id="hoja" autocomplete="off">
+    <p class="vacio">Todavía no sumaste ninguna pieza. Tocá el + debajo de cada foto o elegilas de esta lista.</p>
+    <ul class="renglones"></ul>
+    <label class="otra"><span class="rubro">Sumar una pieza</span><select id="otra"><option value="">Elegí una pieza</option></select></label>
+    <div class="datos" hidden>
+      <label><span class="rubro">¿Para cuándo?</span><input type="date" id="p-fecha"></label>
+      <label><span class="rubro">¿Para qué ocasión?</span><select id="p-ocasion"><option value="">A definir</option><option>Fin de año</option><option>Bienvenida al equipo</option><option>Regalo para clientes</option><option>Evento</option><option>Uniforme del equipo</option><option>Otra ocasión</option></select></label>
+      <label><span class="rubro">Tu empresa</span><input type="text" id="p-empresa" maxlength="80" autocomplete="organization"></label>
+    </div>
+    <p class="justa" role="status" hidden>Es una fecha justa: un pedido tarda entre 3 y 4 semanas desde que aprobás la muestra. Mandanos el pedido igual y vemos si llegamos.</p>
+    <div class="enviar" hidden><a class="boton" id="p-wa" target="_blank" rel="noopener" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta.">Enviar por WhatsApp</a><p>Se abre el chat con tu pedido ya escrito. Lo revisás y lo mandás vos.</p></div>
+    <button type="button" class="vaciar" hidden>Vaciar el pedido</button>
+  </form>
+</section>
+<a class="flotante no" href="#pedido">Ver mi pedido <span>0</span></a>
+<p class="oculto" id="p-aviso" role="status"></p>
 
 <!-- CASO MG BURGERS -->
 <style>
@@ -1369,7 +1421,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   const abrir = d => { pedirCueros(); d.showModal(); ponerLogo(d); centrar(d); d.querySelector('.cerrar').focus(); try { history.replaceState(null, '', '#' + d.id); } catch {} };
   // Al tocar una pieza, su foto crece hasta la ficha. Si el navegador no lo permite, la ficha abre sin animación
   const abrirDesde = b => {
-    const d = $(b.dataset.abre), marco = b.querySelector('.marco'), fotos = d.querySelector('.fotos');
+    const d = $(b.dataset.abre), marco = b.closest('.pieza').querySelector('.marco'), fotos = d.querySelector('.fotos');
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return abrir(d);
     const primera = (logo && fotos.querySelector('.prueba-foto img')) || fotos.querySelector('img'); primera.loading = 'eager';
     marco.style.viewTransitionName = 'foto';
@@ -1518,6 +1570,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
     f.scrollTop = JSON.parse(c.dataset.zonas)[0][1] * f.clientWidth / im.getAttribute('width') - f.clientHeight / 2;
   };
 
+  let alCambiarLogo = () => {}; // el pedido también avisa que hay un logo
   const cuero = () => document.querySelector('[name=cuero]:checked').dataset;
   const enlace = (texto, lugar = '', conLogo = false) => `https://wa.me/${TELEFONO}?text=` + encodeURIComponent('Hola ELEFE, ' + texto + (conLogo ? ` con mi logo. ¿Se puede hacer?${lugar} Les adjunto el archivo por acá.` : '.'));
   const estado = t => todos('.estado', e => { e.textContent = t; if (e.closest('.probar')) e.closest('.probar').hidden = !logo && t === AYUDA; });
@@ -1526,7 +1579,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
     const muestra = document.querySelector('[name=cuero]:checked+.cuero').style; for (const v of ['--c', '--f']) $('placa').style.setProperty(v, muestra.getPropertyValue(v));
     $('cuero-nombre').textContent = c.nombre; $('cuero-terminacion').textContent = c.terminacion;
     $('cuero-wa').href = enlace(`quiero consultar por el cuero ${c.nombre}`, '', !!logo);
-    todos('[data-pieza]', a => a.href = logo && a.closest('#cuero') ? enlace(`quiero consultar por ${a.dataset.pieza}`, donde(a.closest('dialog').id), true) : enlace(`quiero pedir una propuesta: ${a.dataset.pieza}`));
+    todos('[data-pieza]', a => a.href = logo && a.closest('#cuero') ? enlace(`quiero consultar por ${a.dataset.pieza}`, donde(a.closest('dialog').id), true) : enlace(`quiero pedir una propuesta: ${a.dataset.pieza}`)); alCambiarLogo();
   };
   // Refresca todo lo que depende del logo
   const mostrar = () => {
@@ -1605,6 +1658,80 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   $('carta').addEventListener('submit', e => e.preventDefault());
   estado(AYUDA); mostrar();
 
+  // ARMÁ TU PEDIDO: se guarda en el navegador de cada persona, así no se pierde si cierra la página
+  {
+    const CUEROS = {"SAG":[["SAG Hielo",0],["SAG Gris",1],["SAG Nude",2],["SAG Bordó",3],["SAG Camel",4],["SAG Tostado",5],["SAG Suela",6],["SAG Tejas",7],["SAG Chocolate",8],["SAG Negro",9],["SAG Palta",10],["SAG Militar",11],["SAG Inglés",12],["SAG Beige",13]],"SAS":[["SAS Beige",14],["SAS Coñac",15],["SAS Borravino",16],["SAS Chocolate",17],["SAS Negro",18]],"SAE (engrasado)":[["SAE Suela",19],["LFF Óxido",20],["SAE Chocolate",21],["SAE Negro",22]],"Vintage":[["LF Vintage Linen",23],["BC Vintage Celeste",24],["LFCA Harness",25],["LFCA Chocolate",26]],"Gamuza":[["Gamuza Suela",27],["Gamuza Chocolate",28],["Gamuza Borravino",29],["Gamuza Azul",30],["Gamuza Verde",31]],"LFE":[["LFE Beige",32],["LFSD Gris",33],["LFE Suela",34],["LFE Fumoir",35],["LFE Black",36]],"LFP":[["LFP Mushroom",37],["LFB Brown",38],["LFP Black",39]]}; // línea: [nombre, lugar en la hoja de muestras]
+    const hoja = $('hoja'), renglones = hoja.querySelector('.renglones'), otra = $('otra'), flotante = document.querySelector('.flotante');
+    const campos = { fecha: $('p-fecha'), ocasion: $('p-ocasion'), empresa: $('p-empresa') };
+    const piezas = {}, dos = n => String(n).padStart(2, '0'), dia = f => `${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())}`;
+    todos('.pieza', a => { const d = a.querySelector('dialog'); piezas[d.id] = { nombre: d.querySelector('[data-pieza]').dataset.pieza, foto: a.querySelector('.marco img'), lineas: (a.dataset.cueros || '').split('|').filter(Boolean), grupo: a.closest('section').querySelector('h2').textContent }; });
+    let orden = []; // [{ id, n, cuero }]
+    const hoy = new Date(); campos.fecha.min = dia(hoy);
+    try {
+      const g = JSON.parse(localStorage.getItem('elefe-pedido')) || {};
+      orden = (g.orden || []).filter(o => piezas[o.id]).map(o => ({ id: o.id, n: Math.min(Math.max(parseInt(o.n) || 10, 1), 99999), cuero: String(o.cuero || '') }));
+      if (g.fecha >= campos.fecha.min) campos.fecha.value = g.fecha; campos.ocasion.value = g.ocasion || ''; if (campos.ocasion.selectedIndex < 0) campos.ocasion.value = ''; campos.empresa.value = g.empresa || '';
+    } catch {}
+    const cruz = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+    const mensaje = () => {
+      const [a, m, d] = campos.fecha.value.split('-').map(Number);
+      const lineas = orden.map(o => `• ${piezas[o.id].nombre}: ${o.n} ${o.n === 1 ? 'unidad' : 'unidades'}${o.cuero ? `, cuero ${o.cuero}` : ''}.${logo && piezas[o.id].grupo === 'Cuero' ? donde(o.id).replace('Lo pondría', 'El logo, lo pondría') : ''}`);
+      const datos = [d && `Fecha: ${d} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]} de ${a}`, campos.ocasion.value && `Ocasión: ${campos.ocasion.value}`, campos.empresa.value.trim() && `Empresa: ${campos.empresa.value.trim()}`].filter(Boolean);
+      return ['Hola ELEFE, armé este pedido en la web (las cantidades son aproximadas):', lineas.join('\n'), datos.join('\n'), logo && 'Va con mi logo. Les adjunto el archivo por acá.', '¿Me pasan una propuesta?'].filter(Boolean).join('\n\n');
+    };
+    const guardar = () => {
+      $('p-wa').href = `https://wa.me/${TELEFONO}?text=` + encodeURIComponent(mensaje());
+      const f = campos.fecha.value, tope = new Date(); tope.setDate(tope.getDate() + 35); hoja.querySelector('.justa').hidden = !orden.length || !f || f > dia(tope);
+      try { localStorage.setItem('elefe-pedido', JSON.stringify({ orden, fecha: f, ocasion: campos.ocasion.value, empresa: campos.empresa.value })); } catch {}
+    };
+    alCambiarLogo = guardar;
+    const muestra = (li, nombre) => {
+      const c = Object.values(CUEROS).flat().find(x => x[0] === nombre), i = li.querySelector('.cuero'); i.hidden = !c;
+      if (c) { pedirCueros(); i.style.cssText = `--c:${c[1] % 8};--f:${c[1] / 8 | 0}`; }
+    };
+    const dibujar = () => {
+      renglones.replaceChildren(...orden.map(o => {
+        const p = piezas[o.id], li = document.createElement('li'), foto = p.foto.cloneNode(); foto.className = 'mini'; foto.alt = ''; foto.loading = 'lazy'; li.dataset.id = o.id;
+        const grupos = p.lineas.map(l => `<optgroup label="Línea ${l}">${CUEROS[l].map(c => `<option${c[0] === o.cuero ? ' selected' : ''}>${c[0]}</option>`).join('')}</optgroup>`).join('');
+        li.innerHTML = `<div class="que"><b>${p.nombre}</b>${grupos ? `<span class="elige"><i class="cuero" hidden></i><select aria-label="Cuero para ${p.nombre}"><option value="">Cuero a definir</option>${grupos}</select></span>` : ''}</div>
+          <div class="cantidad" role="group" aria-label="Cantidad de ${p.nombre}"><button type="button" data-paso="-1" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" max="99999" value="${o.n}" aria-label="Cantidad aproximada de ${p.nombre}"><button type="button" data-paso="1" aria-label="Más">+</button></div>
+          <button type="button" class="sacar" aria-label="Sacar ${p.nombre} del pedido">${cruz}</button>`;
+        li.prepend(foto); if (grupos) muestra(li, o.cuero); return li;
+      }));
+      const n = orden.length, esta = new Set(orden.map(o => o.id));
+      hoja.classList.toggle('con-piezas', n > 0); hoja.querySelector('.vacio').hidden = n > 0; todos('#hoja .datos,#hoja .enviar,#hoja .vaciar', e => e.hidden = !n);
+      hoja.querySelector('.otra .rubro').textContent = n ? 'Sumar otra pieza' : 'Sumar una pieza';
+      otra.querySelectorAll('option[value]').forEach(e => e.disabled = esta.has(e.value)); otra.value = '';
+      todos('.sumar', b => { const si = esta.has(b.dataset.sumar), q = piezas[b.dataset.sumar].nombre; b.setAttribute('aria-pressed', si); b.title = si ? 'Sacar del pedido' : 'Sumar al pedido'; });
+      todos('.pedir [data-sumar]', b => { const si = esta.has(b.dataset.sumar); b.hidden = si; b.nextElementSibling.hidden = !si; });
+      flotante.querySelector('span').textContent = n; flotante.setAttribute('aria-label', `Ver mi pedido, ${n} ${n === 1 ? 'pieza' : 'piezas'}`); asomar(); guardar();
+    };
+    let enPantalla = false; const asomar = () => flotante.classList.toggle('no', !orden.length || enPantalla);
+    new IntersectionObserver(v => { enPantalla = v.at(-1).isIntersecting; asomar(); }, { rootMargin: '-20% 0px' }).observe($('pedido'));
+    const sumar = id => { orden.push({ id, n: 10, cuero: '' }); dibujar(); $('p-aviso').textContent = `${piezas[id].nombre}: sumado a tu pedido.`; };
+    const sacar = id => { orden = orden.filter(o => o.id !== id); dibujar(); $('p-aviso').textContent = `${piezas[id].nombre}: fuera de tu pedido.`; };
+    for (const g of new Set(Object.values(piezas).map(p => p.grupo))) { const o = document.createElement('optgroup'); o.label = g; o.append(...Object.entries(piezas).filter(([, p]) => p.grupo === g).map(([id, p]) => new Option(p.nombre, id))); otra.append(o); }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-sumar]'); if (!b) return;
+      if (orden.some(o => o.id === b.dataset.sumar)) sacar(b.dataset.sumar); else { sumar(b.dataset.sumar); if (b.hidden) b.nextElementSibling.focus({ preventScroll: true }); }
+    });
+    otra.addEventListener('change', () => { if (otra.value) sumar(otra.value); });
+    const cual = e => orden.find(o => o.id === e.target.closest('li').dataset.id);
+    renglones.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; const o = cual(e);
+      if (b.matches('.sacar')) { const i = orden.indexOf(o); sacar(o.id); (renglones.children[Math.min(i, orden.length - 1)]?.querySelector('.sacar') || otra).focus(); return; }
+      // De a cinco; por debajo de cinco, de a una
+      const s = +b.dataset.paso; o.n = Math.min(99999, s > 0 ? (o.n < 5 ? o.n + 1 : (o.n / 5 | 0) * 5 + 5) : o.n <= 5 ? Math.max(1, o.n - 1) : Math.ceil(o.n / 5) * 5 - 5);
+      b.parentNode.querySelector('input').value = o.n; guardar();
+    });
+    renglones.addEventListener('input', e => { const o = cual(e); if (e.target.matches('select')) { o.cuero = e.target.value; muestra(e.target.closest('li'), o.cuero); } else o.n = Math.min(Math.max(parseInt(e.target.value) || 1, 1), 99999); guardar(); });
+    renglones.addEventListener('change', e => { if (e.target.matches('input')) e.target.value = cual(e).n; });
+    for (const c of Object.values(campos)) c.addEventListener('input', guardar);
+    hoja.addEventListener('submit', e => e.preventDefault());
+    hoja.querySelector('.vaciar').addEventListener('click', () => { orden = []; for (const c of Object.values(campos)) c.value = ''; dibujar(); otra.focus(); });
+    dibujar();
+  }
+
   // Un enlace como .../#matera-s abre esa ficha directamente
   const inicial = location.hash && $(location.hash.slice(1));
   if (inicial && inicial.tagName === 'DIALOG') { inicial.parentElement.scrollIntoView(); abrir(inicial); }
@@ -1648,6 +1775,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
     const linea = innerHeight * .4; let k = -1;
     secciones.forEach((s, i) => { if (s.getBoundingClientRect().top < linea) k = i; });
     if (k === enlaces.length - 2 && document.querySelector('#preguntas').getBoundingClientRect().top < linea) k = -1; // Preguntas no está en el menú
+    const p = $('pedido').getBoundingClientRect(); if (p.top < linea && p.bottom > linea) k = -1; // y Armá tu pedido tampoco
     if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) k = enlaces.length - 1;
     enlaces.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
