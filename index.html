@@ -1382,8 +1382,9 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
 .contacto ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:1180px){.contacto{background-size:auto,auto 112%}.contacto ul{grid-template-columns:minmax(0,320px)}}
 @media(max-width:820px){.contacto{display:block;min-height:0;padding:clamp(250px,66vw,520px) var(--margen) 64px;background:linear-gradient(transparent calc(clamp(250px,66vw,520px) - 130px),#241510 calc(clamp(250px,66vw,520px) - 14px)),#241510 url(portada-bolso-de-viaje.jpg) 60% 0/auto clamp(290px,76vw,640px) no-repeat}.contacto .dentro{width:auto}.contacto ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.contacto ul{grid-template-columns:minmax(0,1fr)}}
-.contacto .boton{background:var(--papel);color:var(--marron);border-color:var(--papel);width:100%;min-height:56px;padding-inline:12px} .contacto .boton:hover{background:var(--crema)}
+@media(max-width:700px){.contacto ul{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:821px) and (max-width:1439px){.contacto ul{grid-template-columns:minmax(0,320px)}} /* así los nombres con su número entran en un renglón */
+.contacto .boton{background:var(--papel);color:var(--marron);border-color:var(--papel);width:100%;min-height:56px;padding-inline:12px;text-align:center} .contacto .boton:hover{background:var(--crema)}
 .contacto :focus-visible{outline-color:#fffaf2}
 .pie{background:var(--crema);text-align:center;padding:48px 16px 56px} .pie .elefe{font:40px/1 var(--titulo);letter-spacing:.3em;margin:0 0 12px;padding-left:.3em;max-width:none;color:var(--tabaco)} .pie p{margin:0 auto;font-size:14px}
 </style>
@@ -1391,8 +1392,8 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   <div class="dentro">
   <h2>Contanos qué querés regalar y te armamos una propuesta.</h2>
   <ul>
-    <li><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5493413224078?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta.">WhatsApp 341 322 4078</a></li>
-    <li><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta.">WhatsApp 341 562 1028</a></li>
+    <li><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5493413224078?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta.">WhatsApp Lucía&ensp;341&nbsp;322&nbsp;4078</a></li>
+    <li><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20pedir%20una%20propuesta.">WhatsApp Florencia&ensp;341&nbsp;562&nbsp;1028</a></li>
     <li><a class="boton" target="_blank" rel="noopener" href="https://www.instagram.com/elefeatelier/">Instagram @elefeatelier</a></li>
     <li><a class="boton" href="mailto:elefeatelier@gmail.com?subject=Quiero%20pedir%20una%20propuesta">Mail elefeatelier@gmail.com</a></li>
   </ul>
