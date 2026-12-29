@@ -1289,6 +1289,34 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   </div>
 </section>
 
+<!-- PREGUNTAS FRECUENTES: para sumar una, copiar un <details> entero -->
+<style>
+.preguntas{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(32px,6vw,96px);padding:clamp(60px,7.5vw,112px) var(--lado)}
+.preguntas .entrada{align-self:start;position:sticky;top:100px} .preguntas h2{margin-bottom:18px} .preguntas .entrada p{max-width:34ch;text-wrap:balance;margin-bottom:26px}
+.preguntas details{border-bottom:1px solid var(--linea);interpolate-size:allow-keywords} .preguntas details:first-child{border-top:1px solid var(--linea)}
+.preguntas summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 4px 20px 0;font:23px/1.25 var(--titulo);cursor:pointer;list-style:none;transition:color .2s} .preguntas summary::-webkit-details-marker{display:none} .preguntas summary:hover{color:#8d6242}
+.preguntas summary::after{content:"";flex:none;width:17px;height:17px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .35s ease,background-size .35s ease}
+.preguntas [open] summary::after{background-size:100% 1.5px,1.5px 0;transform:rotate(180deg)}
+.preguntas details p{max-width:58ch;text-wrap:balance;margin:0;padding:0 44px 26px 0}
+.preguntas details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete} .preguntas [open]::details-content{height:auto}
+@media(max-width:820px){.preguntas{grid-template-columns:minmax(0,1fr);gap:34px}.preguntas .entrada{position:static}.preguntas summary{font-size:21px;padding-block:18px}.preguntas details p{padding-right:24px}}
+</style>
+<section class="preguntas" id="preguntas">
+  <div class="entrada">
+    <h2>Preguntas frecuentes</h2>
+    <p>Lo que más nos consultan antes de hacer un pedido.<br>Si te queda otra duda, escribinos.</p>
+    <a class="boton claro" target="_blank" rel="noopener" href="https://wa.me/5493415621028?text=Hola%20ELEFE%2C%20quiero%20hacerles%20una%20pregunta.">Hacer otra pregunta</a>
+  </div>
+  <div class="lista">
+    <details open><summary>¿Hay una cantidad mínima?</summary><p>Depende de la pieza. Contanos qué te gustaría regalar y cuántas unidades necesitás, y te confirmamos si se puede hacer.</p></details>
+    <details><summary>¿Cuánto tarda un pedido?</summary><p>Entre 3 y 4 semanas desde que aprobás la muestra. Si es para una fecha especial, avisanos desde el principio así lo organizamos con tiempo.</p></details>
+    <details><summary>¿Puedo ver una muestra antes?</summary><p>Sí. Hacemos una muestra para que la veas y la apruebes antes de producir el resto.</p></details>
+    <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a todo el país. El costo del envío va por cuenta del cliente.</p></details>
+    <details><summary>¿Cómo les mando mi logo?</summary><p>Por WhatsApp o por mail, en PDF, JPG o PNG. Y si querés darte una idea antes, podés <a href="#cueros">probar cómo queda grabado en cada cuero</a>.</p></details>
+    <details><summary>¿Puedo pedir algo que no está en la web?</summary><p>Sí. Si tenés una idea, la hacemos realidad: diseñamos la pieza con vos y elegimos juntos el material y los detalles.</p></details>
+  </div>
+</section>
+
 <!-- CONTACTO -->
 <style>
 /* Bolso sobre la valija, a la derecha; el texto va sobre la parte oscura */
@@ -1619,6 +1647,7 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
   const marcar = () => {
     const linea = innerHeight * .4; let k = -1;
     secciones.forEach((s, i) => { if (s.getBoundingClientRect().top < linea) k = i; });
+    if (k === enlaces.length - 2 && document.querySelector('#preguntas').getBoundingClientRect().top < linea) k = -1; // Preguntas no está en el menú
     if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) k = enlaces.length - 1;
     enlaces.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
