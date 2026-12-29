@@ -173,7 +173,7 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 <!-- CATÁLOGO -->
 <style>
 .capitulo{background:var(--crema);text-align:center;padding:clamp(56px,8vw,112px) 16px clamp(44px,6vw,84px)}
-.capitulo{position:relative;isolation:isolate;overflow:clip} .capitulo>:not(.perdida){position:relative}
+.capitulo{position:relative;isolation:isolate;overflow:clip} .capitulo>:not(.perdida,.linea){position:relative}
 /* Muestras de cuero sueltas en el fondo: se salen del borde y se funden con el crema */
 .perdida{position:absolute;z-index:-1;height:auto;max-width:none;pointer-events:none;mix-blend-mode:multiply;opacity:.9}
 .capitulo .perdida{width:clamp(130px,19vw,330px);top:-34px;right:clamp(-70px,-1.5vw,-20px);transform:rotate(-9deg)}
@@ -206,8 +206,11 @@ img{display:block;width:100%;height:100%;object-fit:cover} a{color:inherit;text-
 .perdida.tela{mix-blend-mode:normal;opacity:1} /* Los tres muestrarios cuelgan hasta la misma altura y las tres franjas miden lo mismo */
 @media(min-width:821px){.capitulo .perdida.tela{width:clamp(159px,23.4vw,406px);top:-36px;right:clamp(-90px,-3.2vw,-26px)}.capitulo .perdida.lona{width:clamp(176px,25.7vw,446px);top:-33px;right:clamp(-120px,-4.6vw,-38px)}}
 .capitulo.largo h2{padding-top:calc(clamp(44px,10.5vw,150px) - clamp(33px,7.6vw,112px))}
-/* En el celular el muestrario va entero, colgado arriba del título; los tres miden lo mismo de alto */
-@media(max-width:820px){.capitulo{padding-top:clamp(30px,8vw,52px)}.capitulo .perdida{position:relative;display:block;width:auto;height:clamp(190px,56vw,340px);inset:auto;margin:0 auto clamp(20px,6vw,40px);transform:rotate(-4deg)}.capitulo .perdida.tela{transform:none}.capitulo h2{font-size:17vw}.capitulo.largo h2{font-size:10.6vw;padding-top:0}}
+/* Línea fina que enmarca el encabezado: se dibuja sola al llegar */
+.capitulo .linea{--aire:clamp(11px,1.35vw,20px);position:absolute;z-index:-2;inset:var(--aire);width:calc(100% - 2*var(--aire));height:calc(100% - 2*var(--aire));overflow:visible;fill:none;pointer-events:none}
+.linea rect{stroke:#a8774c;stroke-opacity:.62;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.25,1) .15s} .ve>.linea rect{stroke-dashoffset:0}
+/* En el celular el muestrario va entero, colgado del marco; los tres miden lo mismo de alto */
+@media(max-width:820px){.capitulo{padding:26px 26px 50px}.capitulo .perdida{position:relative;display:block;width:auto;height:clamp(190px,56vw,340px);inset:auto;margin:-20px auto clamp(20px,6vw,40px);transform:rotate(-4deg)}.capitulo .perdida.tela{transform:none}.capitulo h2{font-size:14.6vw}.capitulo.largo h2{font-size:9.4vw;padding-top:0}.capitulo p{font-size:clamp(15px,2vw,20px);letter-spacing:.12em}}
 /* Ficha que se abre al tocar una pieza */
 dialog{border:0;padding:0;margin:auto;width:min(1180px,calc(100vw - 48px));height:min(780px,calc(100dvh - 48px));max-width:none;max-height:none;background:var(--papel);color:var(--marron);overflow:hidden}
 dialog:focus{outline:none} dialog::backdrop{background:rgb(50 32 20/.62)}
@@ -237,7 +240,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 .ficha .fotos{flex-direction:row;overflow:auto hidden;scroll-snap-type:x mandatory;height:min(96vw,54vh)}.ficha .fotos>*{width:90%;height:100%;scroll-snap-align:start}.ficha .fotos img{height:100%}.ficha .fotos>:only-child{width:100%}}
 </style>
 <section id="cuero">
-  <div class="capitulo"><img class="perdida" src="muestras-tierra.jpg" alt="" width="900" height="1268" loading="lazy"><h2>Cuero</h2><p>Escritorio, bolsillo y viaje</p></div>
+  <div class="capitulo"><svg class="linea" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg><img class="perdida" src="muestras-tierra.jpg" alt="" width="900" height="1268" loading="lazy"><h2>Cuero</h2><p>Escritorio, bolsillo y viaje</p></div>
   <div class="ancho">
     <p class="ayuda">Tocá una pieza para ver materiales, medidas y cueros, y para probar tu logo.<b>Con el + la sumás a tu pedido.</b></p>
     <div class="piezas">
@@ -785,7 +788,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 </section>
 
 <section id="textil">
-  <div class="capitulo"><img class="perdida tela lona" src="muestras-lonas.webp" alt="" width="1013" height="1043" loading="lazy"><h2>Textil</h2><p>Lona, lino y algodón</p></div>
+  <div class="capitulo"><svg class="linea" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg><img class="perdida tela lona" src="muestras-lonas.webp" alt="" width="1013" height="1043" loading="lazy"><h2>Textil</h2><p>Lona, lino y algodón</p></div>
   <div class="ancho">
     <p class="ayuda">Tu logo puede ir en serigrafía, DTF o bordado. Lo definimos juntos según la pieza.</p>
     <div class="piezas">
@@ -903,7 +906,7 @@ dl{margin:22px 0;border-top:1px solid var(--linea);padding-top:16px} dl div{marg
 </section>
 
 <section id="uniformes">
-  <div class="capitulo largo"><img class="perdida tela" src="muestras-telas.webp" alt="" width="893" height="1064" loading="lazy"><h2>Uniformes</h2><p>Camisas, remeras y gorras</p></div>
+  <div class="capitulo largo"><svg class="linea" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg><img class="perdida tela" src="muestras-telas.webp" alt="" width="893" height="1064" loading="lazy"><h2>Uniformes</h2><p>Camisas, remeras y gorras</p></div>
   <div class="ancho">
     <p class="ayuda">Tu logo puede ir en serigrafía, DTF o bordado. Lo definimos juntos según la pieza.</p>
     <div class="piezas dos-anchas">
@@ -1769,6 +1772,9 @@ fieldset{border:0;border-top:1px solid var(--linea);margin:0;padding:0 0 18px} l
     new IntersectionObserver((v, o) => { if (v.some(e => e.isIntersecting)) { if (quiere) { cargar(); video.preload = 'auto'; } o.disconnect(); } }, { rootMargin: '700px' }).observe(franja);
     new IntersectionObserver(v => { aLaVista = v.at(-1).isIntersecting; seguir(); }, { threshold: .15 }).observe(franja);
   }
+
+  // Encabezados de Cuero, Textil y Uniformes: la línea se dibuja cuando se ven
+  const ojo = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('ve', e.isIntersecting)), { threshold: .4 }); todos('.capitulo', c => ojo.observe(c));
 
   // Subraya en el menú la sección que se está viendo
   const enlaces = [...document.querySelectorAll('.barra nav a')], secciones = enlaces.map(a => $(a.hash.slice(1)));
